@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyudaSim PH — Policy Simulator | IS 201</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IS 201</span>
+        <span class="brand-title">AyudaSim PH</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">1. Home</a>
+        <a href="simulator.html" class="active">2. Simulator</a>
+        <a href="model.html">3. How the Model Works</a>
+        <a href="about.html">4. References, AI &amp; Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding: 1.5rem 2rem;">
+      <div class="eyebrow">Interactive Policy Sandbox</div>
+      <h1>Philippine Social Assistance Distribution Simulator</h1>
+      <p class="lead">
+        Configure six policy levers governing beneficiary targeting, PhilSys verification, payout channels, RA 10173 data scope, grievance appeals, and disaster shock reserves. Watch how multi-variable interactions shift ethical outcomes across equity, governance, sustainability, privacy, and field workload.
+      </p>
+    </section>
+
+    <!-- Scenario Presets -->
+    <div class="preset-bar" role="region" aria-label="Policy Presets">
+      <span class="preset-label">Quick Policy Regimes:</span>
+      <button type="button" class="preset-btn" onclick="applyPreset('balanced')">Balanced Shock-Responsive Hybrid</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('digital_first')">100% Digital &amp; Strict PhilSys Push</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('lgu_manual')">LGU-Mediated Manual Cash (AICS-Style)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('rigid_static')">Rigid Static Listahanan &amp; Auto-Reject</button>
+    </div>
+
+    <!-- Top Visualizer Deck: Radar + 6 Scorecards -->
+    <section class="viz-deck" aria-label="Consequence Dashboard">
+      <div class="card chart-box">
+        <canvas id="radarChart" aria-label="Ethical Consequence Radar Chart"></canvas>
+      </div>
+      <div class="metric-cards" id="metricCards"></div>
+    </section>
+
+    <!-- Bottom 3x2 Decision Control Grid -->
+    <section aria-label="Policy Decision Controls">
+      <h2 style="margin-bottom: 0.9rem;">Policy Decision Levers (6 Variables)</h2>
+      <div class="grid-3" id="decisionGrid"></div>
+    </section>
+
+    <!-- Tabbed Ethical Briefing Drawer -->
+    <section class="briefing-box" aria-label="Live Ethical Briefing">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-stakeholders">1. Who Gains &amp; Who Loses</button>
+        <button type="button" class="tab-btn" data-tab="tab-interactions">2. Active Variable Interactions (<span id="interactionCount">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="tab-tradeoffs">3. Core Ethical Trade-Off</button>
+      </div>
+      <div class="tab-panel active" id="tab-stakeholders">
+        <ul class="briefing-list" id="stakeholderList"></ul>
+      </div>
+      <div class="tab-panel" id="tab-interactions">
+        <div id="interactionList"></div>
+      </div>
+      <div class="tab-panel" id="tab-tradeoffs">
+        <p id="tradeoffSummary" style="font-size: 0.96rem; line-height: 1.7; color: #F1F5F9;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Note: Indicator scores (0–100, baseline = 50) model directional ethical trade-offs grounded in Philippine social protection literature rather than predictive forecasts.
+  </footer>
+
+  <script src="simulator.js"></script>
+</body>
+</html>

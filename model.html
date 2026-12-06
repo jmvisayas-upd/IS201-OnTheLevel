@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyudaSim PH — How the Model Works | IS 201</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IS 201</span>
+        <span class="brand-title">AyudaSim PH</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">1. Home</a>
+        <a href="simulator.html">2. Simulator</a>
+        <a href="model.html" class="active">3. How the Model Works</a>
+        <a href="about.html">4. References, AI &amp; Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Transparent Rule Logic &amp; Evidence Justification</div>
+      <h1>How the Model Works</h1>
+      <p class="lead">
+        AyudaSim PH uses a deterministic, rule-based ethical scoring model—not black-box AI judgments or pre-written branching scripts. Every indicator begins at a neutral baseline of <strong>50</strong>, adjusts based on fixed <strong>IF–THEN–BECAUSE</strong> rules and five cross-variable interactions, and clamps between <strong>0 and 100</strong>.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.25rem;">
+      <h2>1. Five Cross-Variable Interactions</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">
+        In real public administration, policy choices compound each other. The simulator explicitly models five evidence-backed interactions where one variable's ethical effect depends on another variable's setting:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-equity">Interaction 1 · Equity</span>
+          <h3>Digital Exclusion Compounding</h3>
+          <p style="font-size: 0.9rem;">
+            <strong>IF</strong> Disbursement = <em>100% E-Wallet</em> <strong>AND</strong> Verification = <em>Strict PhilSys Only</em>, <strong>THEN</strong> <strong>GIDA &amp; Vulnerable Inclusion</strong> drops by an additional <strong>&minus;15 points</strong>.<br/>
+            <strong>Why &amp; Evidence:</strong> DICT &amp; DSWD (2025) connectivity briefers show that remote and Indigenous households face overlapping barriers in both mobile signal/smartphone ownership and physical PhilSys ID issuance.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-gov">Interaction 2 · Governance &amp; Privacy</span>
+          <h3>Automated Surveillance Without Due Process</h3>
+          <p style="font-size: 0.9rem;">
+            <strong>IF</strong> Data Scope = <em>Full Cross-Agency Surveillance</em> <strong>AND</strong> Grievance = <em>Automated Rejection Only</em>, <strong>THEN</strong> <strong>Audit Integrity</strong> drops <strong>&minus;15</strong> and <strong>Data Privacy</strong> drops <strong>&minus;10</strong>.<br/>
+            <strong>Why &amp; Evidence:</strong> Under RA 10173 (Data Privacy Act, Sec. 16) and Eubanks (2018), broad data matching without human appeal mechanisms strips citizens of their right to challenge erroneous database flags.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-gov">Interaction 3 · Governance &amp; Sustainability</span>
+          <h3>Patronage &amp; Cash Leakage Amplification</h3>
+          <p style="font-size: 0.9rem;">
+            <strong>IF</strong> Targeting = <em>LGU Walk-in Endorsement</em> <strong>AND</strong> Disbursement = <em>Manual Cash via LGU</em>, <strong>THEN</strong> <strong>Anti-Patronage Integrity</strong> drops <strong>&minus;20</strong> and <strong>Fiscal Sustainability</strong> drops <strong>&minus;10</strong>.<br/>
+            <strong>Why &amp; Evidence:</strong> Combining discretionary political selection with un-audited physical cash distribution compounds <em>palakasan</em> favoritism and administrative leakage risks (COA &amp; DSWD AICS audit findings).
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-equity">Interaction 4 · Shock Responsiveness</span>
+          <h3>Dynamic Triage + Pre-Positioned Liquidity Synergy</h3>
+          <p style="font-size: 0.9rem;">
+            <strong>IF</strong> Targeting = <em>Hybrid Registry + Social Worker Triage</em> <strong>AND</strong> Budget = <em>Balanced 4Ps + QRF Shock Buffer</em>, <strong>THEN</strong> <strong>Crisis Speed</strong> gains <strong>+15 points</strong>.<br/>
+            <strong>Why &amp; Evidence:</strong> World Bank (2025) Philippines Social Protection assessments emphasize that emergency funds only accelerate disaster relief when paired with flexible intake protocols rather than static multi-year registries.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-other">Interaction 5 · Institutional Capacity</span>
+          <h3>Outdated Registry Appeal Overload</h3>
+          <p style="font-size: 0.9rem;">
+            <strong>IF</strong> Grievance = <em>Omnichannel Grievance Desk</em> <strong>AND</strong> Targeting = <em>Static Listahanan Registry</em>, <strong>THEN</strong> <strong>Social Worker Operational Load</strong> drops <strong>&minus;15 points</strong> (higher burnout strain).<br/>
+            <strong>Why &amp; Evidence:</strong> Operating an accessible appeal desk on top of a rigid, outdated static list floods DSWD Municipal Links with exclusion disputes from newly impoverished families.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 2.25rem;">
+      <h2>2. Direct Rule Matrix &amp; Weight Justification</h2>
+      <p style="color: var(--muted); margin-bottom: 0.75rem;">
+        Weights are scaled in increments of 5 (&minus;20 to +20) so users can trace how minor administrative adjustments (&plusmn;5 to &plusmn;10) compare against structural policy shifts (&plusmn;15 to &plusmn;20).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Decision Variable &amp; Option</th>
+              <th>Indicator Effects (from Baseline 50)</th>
+              <th>Evidence &amp; Ethical Justification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Targeting Method</strong><br/>• Static Listahanan/CBMS<br/>• LGU Walk-in Endorsement<br/>• Hybrid + Social Worker Triage</td>
+              <td class="mono">
+                Static: Incl &minus;10, Speed &minus;15, Integrity +10, Load +10<br/>
+                LGU: Incl +10, Speed +10, Integrity &minus;15, Sust &minus;5<br/>
+                Hybrid: Incl +15, Speed +10, Integrity +10, Load &minus;5
+              </td>
+              <td>RA 11310 &amp; DSWD CCTG Order No. 04 s. 2026 establish standardized targeting (Listahanan/CBMS) to prevent political bias, while World Bank (2025) notes static lists miss sudden shocks unless paired with social worker case triage.</td>
+            </tr>
+            <tr>
+              <td><strong>2. ID &amp; Verification</strong><br/>• Strict PhilSys Biometric Only<br/>• Tiered (PhilSys / Alt ID)<br/>• Post-Disaster Presumptive</td>
+              <td class="mono">
+                Strict: Incl &minus;15, Speed &minus;10, Integrity +15, Privacy &minus;5<br/>
+                Tiered: Incl +10, Speed +5, Integrity +5<br/>
+                Presumptive: Incl +15, Speed +20, Integrity &minus;15, Sust &minus;10
+              </td>
+              <td>PSA–DSWD PhilSys advisories show biometric deduplication curbs ghost claims, but strict enforcement excludes undocumented indigents; DSWD ECT guidelines (MC 20 s. 2026) authorize presumptive release during acute calamities.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Disbursement Channel</strong><br/>• 100% Digital E-Wallet<br/>• Digital + GIDA Off-Site Cash<br/>• Manual Cash via LGU</td>
+              <td class="mono">
+                Digital: Incl &minus;15, Speed +15, Integrity +15, Sust +15, Load +10<br/>
+                Hybrid: Incl +15, Speed +5, Integrity +10, Sust +5, Load &minus;5<br/>
+                Manual: Incl +5, Speed &minus;10, Integrity &minus;15, Sust &minus;15, Load &minus;10
+              </td>
+              <td>DSWD transition-account guidelines and DICT (2025) digital inclusion data confirm e-wallets cut payout leakage and logistics overhead, but off-site cash payouts remain vital in unbanked/offline GIDA barangays.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Data Collection Scope</strong><br/>• Minimized Core Data (RA 10173)<br/>• Full Cross-Agency Surveillance</td>
+              <td class="mono">
+                Minimal: Privacy +20, Integrity 0, Sust +5<br/>
+                Surveillance: Privacy &minus;20, Integrity +10, Sust &minus;10, Load &minus;5
+              </td>
+              <td>RA 10173 (Sec. 11) mandates proportionality and data minimization; harvesting telco, tax, and biometric records increases data-breach liability and surveillance harms without proportional accuracy gains.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Grievance &amp; Appeals</strong><br/>• Automated Rejection Only<br/>• Omnichannel Grievance Desk</td>
+              <td class="mono">
+                Auto: Incl &minus;10, Integrity &minus;10, Load +15<br/>
+                Desk: Incl +15, Integrity +15, Load &minus;10
+              </td>
+              <td>DSWD Grievance Redress System protocols and procedural justice principles require accessible human review so wrongly flagged poor households are not permanently excluded.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Budget Allocation Split</strong><br/>• Fixed 4Ps Long-Term Only<br/>• Balanced 4Ps + QRF Shock Buffer</td>
+              <td class="mono">
+                Fixed 4Ps: Speed &minus;15, Sust +15<br/>
+                Balanced QRF: Speed +15, Sust +5
+              </td>
+              <td>FY 2026 GAA appropriations for 4Ps and AICS/QRF demonstrate the trade-off between preserving multi-year human-capital grants and maintaining liquid reserves for typhoons and medical crises.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-tint">
+      <h2>3. Model-Wide Assumptions &amp; Limitations</h2>
+      <ul style="padding-left: 1.25rem; display: grid; gap: 0.55rem; font-size: 0.92rem; margin-top: 0.5rem;">
+        <li><strong>Hypothetical Normalized Scale:</strong> The 0–100 scores are educational indices designed to visualize directional ethical tensions, not econometric predictions of exact PHP peso savings or poverty incidence percentages.</li>
+        <li><strong>National Aggregation vs. Regional Variation:</strong> The model applies uniform national weights across the Philippines, simplifying wide infrastructural disparities between Metro Manila/urban centers and regions like BARMM or island provinces.</li>
+        <li><strong>Uniform LGU &amp; Field Capacity:</strong> In reality, Local Government Units vary dramatically in administrative professionalism, disaster preparedness, and local political dynamics; the model averages these institutional differences.</li>
+        <li><strong>Static Single-Cycle Horizon:</strong> Each simulation run evaluates a single annual budget and disaster cycle rather than multi-year feedback loops (such as long-term child nutrition and educational attainment over 7 years of 4Ps).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    IS 201 Final Group Project · AyudaSim PH · Transparent Rule Architecture
+  </footer>
+</body>
+</html>
