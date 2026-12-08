@@ -416,19 +416,27 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 /* Visualizer Deck */
 .viz-deck {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
   gap: 1.25rem;
   margin-bottom: 1.75rem;
 }
 @media (max-width: 900px) { .viz-deck { grid-template-columns: minmax(0, 1fr); } }
 
+.simulator-decisions {
+  display: grid;
+  gap: 0.85rem;
+}
+
 .chart-box {
   position: relative;
-  min-height: 310px;
+  height: clamp(310px, 50vw, 480px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+.chart-box[hidden] { display: none; }
 
 .metric-cards {
   display: grid;

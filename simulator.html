@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=cbf6a8d7" />
+  <link rel="stylesheet" href="styles.css?v=ca9b647e" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
@@ -52,17 +52,21 @@
 
     <p id="modelStatus" role="status">Loading simulator data…</p>
     <div id="simulatorModel" hidden>
-      <section class="viz-deck" aria-label="Consequence Dashboard">
-        <div class="card chart-box" id="chartBox">
-          <canvas id="radarChart" aria-label="Policy outcome radar chart"></canvas>
-        </div>
-        <div class="metric-cards" id="metricCards"></div>
-      </section>
+      <div class="viz-deck">
+        <section aria-labelledby="decisionHeading">
+          <h2 id="decisionHeading">Policy Variables</h2>
+          <div class="simulator-decisions" id="decisionGrid"></div>
+        </section>
 
-      <section aria-labelledby="decisionHeading">
-        <h2 id="decisionHeading">Policy Variables</h2>
-        <div class="grid-3" id="decisionGrid"></div>
-      </section>
+        <section aria-labelledby="indicatorHeading">
+          <h2 id="indicatorHeading">Indicators</h2>
+          <div class="metric-cards" id="metricCards"></div>
+        </section>
+      </div>
+
+      <div class="card chart-box" id="chartBox">
+        <canvas id="radarChart" aria-label="Policy outcome radar chart"></canvas>
+      </div>
 
       <section class="active-rules card" aria-labelledby="tradeoffHeading">
         <h2 id="tradeoffHeading">What Changes</h2>
