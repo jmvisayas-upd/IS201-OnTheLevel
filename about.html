@@ -6,21 +6,37 @@
   <title>AyudaSim PH — References, AI Use &amp; Team | IS 201</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js?v=dbf92675"></script>
+  <link rel="stylesheet" href="styles.css?v=b1a233d3" />
+  <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="nav-container">
       <a class="brand" href="index.html">
-        <span class="brand-badge">IS 201</span>
-        <span class="brand-title">AyudaSim PH</span>
+        <img class="brand-logo" src="assets/on-the-level-logo.png" alt="On the Level" width="48" height="48" />
+        <span class="brand-label">
+          <span class="brand-title">Ayuda PH</span>
+          <span class="brand-course">IS201</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">1. Home</a>
-        <a href="simulator.html">2. Simulator</a>
-        <a href="model.html">3. How the Model Works</a>
-        <a href="about.html" class="active">4. References, AI &amp; Team</a>
+      <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="primaryNavigation" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html"><span class="nav-step" aria-hidden="true">1</span>Home</a>
+        <a href="simulator.html"><span class="nav-step" aria-hidden="true">2</span>Simulator</a>
+        <a href="model.html"><span class="nav-step" aria-hidden="true">3</span>How the Model Works</a>
+        <a href="about.html" aria-current="page"><span class="nav-step" aria-hidden="true">4</span>References, AI &amp; Team</a>
       </nav>
+      <details class="theme-picker">
+        <summary aria-label="Color theme"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-popover" role="group" aria-label="Theme options">
+          <button type="button" class="theme-option" value="day" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☀︎</span>Day</button>
+          <button type="button" class="theme-option" value="night" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☾</span>Night</button>
+          <button type="button" class="theme-option" value="auto" aria-pressed="true"><span class="theme-option-icon" aria-hidden="true">◐</span>Auto</button>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -84,9 +100,9 @@
               <td>Every legal citation (RA 11310, RA 10173, DSWD MCs) was cross-checked directly against official DSWD and National Privacy Commission portals; all rule weights, trade-off explanations, and UI behaviors were manually reviewed, adjusted, and tested in-browser by group members.</td>
             </tr>
             <tr>
-              <td><em>[Add any other tool, or state "None"]</em></td>
-              <td><em>[Specify task if applicable]</em></td>
-              <td><em>[Specify verification method]</em></td>
+              <td><strong>OpenAI Codex</strong></td>
+              <td>Helped implement the Node.js proxy for the model API and use its records to render the simulator and model reference. Assisted with CSS and interface changes, including the navigation, responsive rule cards, score animations, and day and night themes.</td>
+              <td>Checked deployed API responses for valid JSON and verified in Chrome that the simulator and model pages loaded real API records. Tested a policy change against the corresponding rule scores and checked the rule cards at desktop and mobile widths.</td>
             </tr>
           </tbody>
         </table>
@@ -106,24 +122,88 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Jumar Magnaye Visayas</strong></td>
-              <td>Simulator architecture (<code>simulator.html</code>, <code>simulator.js</code>), radar chart integration, and GitHub Pages deployment</td>
-              <td>Researched DSWD 4Ps/CBMS circulars &amp; RA 10173 rules; calibrated cross-variable interactions; presented model walkthrough in video</td>
+              <td><strong>Baculi, Fionna Desserei, M.</strong></td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Responsible for organizing the laws, policy documents, and research used in the project into an APA 7th reference list and documenting how the team used AI and reviewed its outputs.</li>
+                  <li>Edited the final project walkthrough video.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Worked on Data Validation, covering how household information is verified and updated.</li>
+                  <li>Worked on Data Collection, covering how much information is collected to assess eligibility.</li>
+                  <li>Recorded their own segment of the project walkthrough video.</li>
+                </ul>
+              </td>
             </tr>
             <tr>
-              <td><strong>[Member 2 Full Name]</strong></td>
-              <td>Home page (<code>index.html</code>) &amp; visual styling (<code>styles.css</code>)</td>
-              <td>Drafted stakeholder profiles and societal context; recorded scenario overview segment in video</td>
+              <td><strong>Bartolay, Christian, G.</strong></td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Integrated the model API with the website.</li>
+                  <li>Built and deployed a Node.js proxy that signs in to the source API and fetches fresh records on each request.</li>
+                  <li>Connected the home page to the local data cache and used the API records to render the simulator controls, indicator scores, and model reference.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Worked on the Transparency and Appeals variable, which covers how eligibility decisions are explained and whether applicants can appeal them.</li>
+                  <li>Recorded their own segment of the project walkthrough video.</li>
+                </ul>
+              </td>
             </tr>
             <tr>
-              <td><strong>[Member 3 Full Name]</strong></td>
-              <td>Model documentation page (<code>model.html</code>)</td>
-              <td>Verified rule weight justifications against World Bank &amp; DICT reports; documented model assumptions; led live demo in video</td>
+              <td><strong>Daganato, Sherwin, T.</strong></td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Developed the <strong>How the Model Works</strong> page to explain the policy options, what each indicator measures, and how the scoring rules change the results when a user selects an option.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Verified rule weight justifications against World Bank &amp</li>
+                  <li>DICT reports</li>
+                  <li>Documented model assumptions</li>
+                  <li>Led live demo in video</li>
+                  <li>Recorded their own segment of the project walkthrough video.</li>
+                </ul>
+              </td>
             </tr>
             <tr>
-              <td><strong>[Member 4 Full Name]</strong></td>
-              <td>References &amp; governance page (<code>about.html</code>) &amp; YouTube video editing</td>
-              <td>Compiled APA 7th references and AI declaration; led ethical insights &amp; limitations segment in video</td>
+              <td><strong>Pinili, Edarnie Carlo, B.</strong></td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Developed the dynamic data modeler and its API, which supplies the simulator’s variables, indicators, and scoring rules.</li>
+                  <li>YouTube video editing</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Led ethical insights &amp</li>
+                  <li>Limitations segment in video</li>
+                  <li>Recorded their own segment of the project walkthrough video.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Visayas, Jumar, M.</strong></td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Worked on the simulator layout, organizing the policy controls and results so users can compare outcomes as they change their selections.</li>
+                  <li>Worked on the radar chart that shows how each policy configuration scores across the model’s indicators.</li>
+                  <li>Created the GitHub repository so team members could share code and collaborate on the project.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="contribution-list">
+                  <li>Researched DSWD 4Ps/CBMS circulars &amp</li>
+                  <li>RA 10173 rules</li>
+                  <li>Calibrated cross-variable interactions</li>
+                  <li>Presented model walkthrough in video</li>
+                  <li>Recorded their own segment of the project walkthrough video.</li>
+                </ul>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -132,7 +212,8 @@
   </main>
 
   <footer>
-    IS 201 Final Group Project · AyudaSim PH · Verified by Group Members
+    <p>&copy; 2026 On the Level · Ayuda PH</p>
+    <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
 </body>
 </html>

@@ -6,21 +6,37 @@
   <title>AyudaSim PH — Home | IS 201 Ethics Simulator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js?v=dbf92675"></script>
+  <link rel="stylesheet" href="styles.css?v=b1a233d3" />
+  <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="nav-container">
       <a class="brand" href="index.html">
-        <span class="brand-badge">IS 201</span>
-        <span class="brand-title">AyudaSim PH</span>
+        <img class="brand-logo" src="assets/on-the-level-logo.png" alt="On the Level" width="48" height="48" />
+        <span class="brand-label">
+          <span class="brand-title">Ayuda PH</span>
+          <span class="brand-course">IS201</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="active">1. Home</a>
-        <a href="simulator.html">2. Simulator</a>
-        <a href="model.html">3. How the Model Works</a>
-        <a href="about.html">4. References, AI &amp; Team</a>
+      <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="primaryNavigation" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" aria-current="page"><span class="nav-step" aria-hidden="true">1</span>Home</a>
+        <a href="simulator.html"><span class="nav-step" aria-hidden="true">2</span>Simulator</a>
+        <a href="model.html"><span class="nav-step" aria-hidden="true">3</span>How the Model Works</a>
+        <a href="about.html"><span class="nav-step" aria-hidden="true">4</span>References, AI &amp; Team</a>
       </nav>
+      <details class="theme-picker">
+        <summary aria-label="Color theme"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-popover" role="group" aria-label="Theme options">
+          <button type="button" class="theme-option" value="day" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☀︎</span>Day</button>
+          <button type="button" class="theme-option" value="night" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☾</span>Night</button>
+          <button type="button" class="theme-option" value="auto" aria-pressed="true"><span class="theme-option-icon" aria-hidden="true">◐</span>Auto</button>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -40,73 +56,83 @@
     <section style="margin-bottom: 2rem;">
       <h2>Societal Significance &amp; Affected Stakeholders</h2>
       <p style="color: var(--muted); margin-bottom: 1rem;">
-        Decisions about algorithms, identity verification, and payout channels are never purely technical—they redistribute risk and power across four key stakeholder groups:
+        The model examines how agencies validate household records, decide eligibility, and deliver aid. It tracks how those choices affect fairness, efficiency, transparency and accountability, data privacy and protection, sustainability, and the accuracy of beneficiary identification.
       </p>
       <div class="grid-4">
         <article class="card">
           <span class="pill pill-equity">Equity &amp; Justice</span>
           <h3>1. Indigent &amp; GIDA Households</h3>
           <p style="font-size: 0.9rem; color: var(--muted);">
-            Poor families, Indigenous Peoples, and residents in Geographically Isolated and Disadvantaged Areas (GIDA) who depend on timely aid for food, health, and education, but often lack smartphones, stable mobile signal, or physical PhilSys IDs.
+            Eligible households depend on accurate records and timely payments. Digital-only payouts can be harder to access for people without financial accounts, digital literacy, or nearby withdrawal facilities. Cash distribution gives those households another way to receive aid.
           </p>
         </article>
         <article class="card">
           <span class="pill pill-other">Institutional Labor</span>
           <h3>2. DSWD Social Workers &amp; Field Staff</h3>
           <p style="font-size: 0.9rem; color: var(--muted);">
-            City/Municipal Links and case workers who validate household records, manage Family Development Sessions, and resolve exclusion appeals under tight staffing and administrative limits.
+            Field staff validate household records, review eligibility decisions, and handle appeals. Digital transfers reduce cash handling and manual payout work. Cash distribution requires more staff, transportation, and security.
           </p>
         </article>
         <article class="card">
           <span class="pill pill-gov">Governance</span>
           <h3>3. Local Government Units (LGUs)</h3>
           <p style="font-size: 0.9rem; color: var(--muted);">
-            Barangay and municipal officials who bridge last-mile crisis logistics and CBMS data collection, yet also create risks of political patronage (<em>palakasan</em>) and selective endorsement when rules lack transparency.
+            Local officials help maintain household records and coordinate payouts. Electronic transaction records make payments easier to track and audit. Cash payouts rely on manually prepared documents and receipts, which can make oversight more difficult.
           </p>
         </article>
         <article class="card">
           <span class="pill pill-sust">Sustainability &amp; Rights</span>
           <h3>4. Taxpayers &amp; Oversight Bodies</h3>
           <p style="font-size: 0.9rem; color: var(--muted);">
-            The public, Commission on Audit (COA), and National Privacy Commission (NPC), who expect public funds to remain fiscally sustainable across disaster cycles while complying with the Data Privacy Act of 2012 (RA 10173).
+            Taxpayers and oversight bodies have a stake in sustainable delivery and responsible data handling. Digital payouts can scale with less physical infrastructure, while sharing identification and financial information with payment providers increases privacy exposure.
           </p>
         </article>
       </div>
     </section>
 
-    <section class="grid-2" style="align-items: start;">
-      <div class="card">
-        <h2>Project Video Walkthrough (10–12 Minutes)</h2>
-        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">
-          Our group's recorded walkthrough covering the Philippine social assistance context, model variables and interactions, live simulation demo, and ethical limitations.
-        </p>
-        <div class="video-frame">
-          <strong style="font-size: 1rem; color: #fff; margin-bottom: 0.35rem;">[Embed Unlisted/Public YouTube Video Here]</strong>
-          <span style="font-size: 0.85rem;">Replace this placeholder block with your YouTube <code>&lt;iframe&gt;</code> embed code before final submission.</span>
-        </div>
+    <section class="walkthrough-banner card" aria-labelledby="walkthroughHeading">
+      <div class="walkthrough-summary">
+        <h2 id="walkthroughHeading">Project Video Walkthrough</h2>
+        <p>See how policy choices shape social assistance outcomes in the simulator.</p>
+        <a class="btn btn-outline" href="https://www.youtube.com/watch?v=KtuA6Qylpyo">Watch on YouTube</a>
       </div>
+      <iframe
+        class="video-frame"
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/KtuA6Qylpyo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=KtuA6Qylpyo&amp;playsinline=1"
+        title="Sample project walkthrough video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </section>
 
-      <div class="card">
-        <h2>Group Profile &amp; Participating Members</h2>
-        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem;">
-          <strong>Scenario Track:</strong> Social Assistance Distribution (Philippine Context)<br/>
-          <strong>Group Name:</strong> <em>[Insert Your Group Name]</em>
-        </p>
-        <ul style="padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.94rem;">
-          <li><strong>Jumar Magnaye Visayas</strong> — <em>[Role / Section]</em></li>
-          <li><strong>[Member 2 Full Name]</strong> — <em>[Role / Section]</em></li>
-          <li><strong>[Member 3 Full Name]</strong> — <em>[Role / Section]</em></li>
-          <li><strong>[Member 4 Full Name]</strong> — <em>[Role / Section]</em></li>
-        </ul>
-        <p style="font-size: 0.84rem; color: var(--muted); margin-top: 1rem;">
-          Detailed task breakdowns, APA 7th references, and our Declaration of AI Use are documented on <a href="about.html" style="color: var(--primary); font-weight: 700;">Page 4 (References, AI &amp; Team)</a>.
-        </p>
-      </div>
+    <section class="card" aria-labelledby="groupProfileHeading">
+      <h2 id="groupProfileHeading">Group Profile &amp; Participating Members</h2>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem;">
+        <strong>Scenario Track:</strong> Social Assistance Distribution (Philippine Context)<br/>
+        <strong>Group Name:</strong> <em>On the level</em>
+      </p>
+      <ul style="padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.94rem;">
+        <li><strong>Baculi, Fionna Desserei, M.</strong> — <em>Member 1</em></li>
+        <li><strong>Bartolay, Christian, G.</strong> — <em>Member 2</em></li>
+        <li><strong>Daganato, Sherwin, T.</strong> — <em>Member 3</em></li>
+        <li><strong>Pinili, Edarnie Carlo, B.</strong> — <em>Member 4</em></li>
+        <li><strong>Visayas, Jumar, M.</strong> — <em>Member 5</em></li>
+      </ul>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-top: 1rem;">
+        Detailed task breakdowns, APA 7th references, and our Declaration of AI Use are documented on <a href="about.html" style="color: var(--primary); font-weight: 700;">Page 4 (References, AI &amp; Team)</a>.
+      </p>
     </section>
   </main>
 
   <footer>
-    IS 201 Final Group Project · AyudaSim PH · Built with vanilla HTML, CSS, JavaScript &amp; Chart.js for GitHub Pages.
+    <p>&copy; 2026 On the Level · Ayuda PH</p>
+    <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
+  <script src="records-cache.js"></script>
+  <script>
+    refreshRecords().catch(error => console.warn(error.message));
+  </script>
 </body>
 </html>

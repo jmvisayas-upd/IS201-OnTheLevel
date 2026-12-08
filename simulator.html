@@ -6,80 +6,88 @@
   <title>AyudaSim PH — Policy Simulator | IS 201</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js?v=dbf92675"></script>
+  <link rel="stylesheet" href="styles.css?v=b1a233d3" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="nav-container">
       <a class="brand" href="index.html">
-        <span class="brand-badge">IS 201</span>
-        <span class="brand-title">AyudaSim PH</span>
+        <img class="brand-logo" src="assets/on-the-level-logo.png" alt="On the Level" width="48" height="48" />
+        <span class="brand-label">
+          <span class="brand-title">Ayuda PH</span>
+          <span class="brand-course">IS201</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">1. Home</a>
-        <a href="simulator.html" class="active">2. Simulator</a>
-        <a href="model.html">3. How the Model Works</a>
-        <a href="about.html">4. References, AI &amp; Team</a>
+      <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="primaryNavigation" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html"><span class="nav-step" aria-hidden="true">1</span>Home</a>
+        <a href="simulator.html" aria-current="page"><span class="nav-step" aria-hidden="true">2</span>Simulator</a>
+        <a href="model.html"><span class="nav-step" aria-hidden="true">3</span>How the Model Works</a>
+        <a href="about.html"><span class="nav-step" aria-hidden="true">4</span>References, AI &amp; Team</a>
       </nav>
+      <details class="theme-picker">
+        <summary aria-label="Color theme"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-popover" role="group" aria-label="Theme options">
+          <button type="button" class="theme-option" value="day" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☀︎</span>Day</button>
+          <button type="button" class="theme-option" value="night" aria-pressed="false"><span class="theme-option-icon" aria-hidden="true">☾</span>Night</button>
+          <button type="button" class="theme-option" value="auto" aria-pressed="true"><span class="theme-option-icon" aria-hidden="true">◐</span>Auto</button>
+        </div>
+      </details>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero" style="padding: 1.5rem 2rem;">
+    <section class="hero">
       <div class="eyebrow">Interactive Policy Sandbox</div>
       <h1>Philippine Social Assistance Distribution Simulator</h1>
       <p class="lead">
-        Configure six policy levers governing beneficiary targeting, PhilSys verification, payout channels, RA 10173 data scope, grievance appeals, and disaster shock reserves. Watch how multi-variable interactions shift ethical outcomes across equity, governance, sustainability, privacy, and field workload.
+        Choose policy options to see how the model's rules affect each indicator.
       </p>
     </section>
 
-    <!-- Scenario Presets -->
-    <div class="preset-bar" role="region" aria-label="Policy Presets">
-      <span class="preset-label">Quick Policy Regimes:</span>
-      <button type="button" class="preset-btn" onclick="applyPreset('balanced')">Balanced Shock-Responsive Hybrid</button>
-      <button type="button" class="preset-btn" onclick="applyPreset('digital_first')">100% Digital &amp; Strict PhilSys Push</button>
-      <button type="button" class="preset-btn" onclick="applyPreset('lgu_manual')">LGU-Mediated Manual Cash (AICS-Style)</button>
-      <button type="button" class="preset-btn" onclick="applyPreset('rigid_static')">Rigid Static Listahanan &amp; Auto-Reject</button>
+    <p id="modelStatus" role="status">Loading simulator data…</p>
+    <div id="simulatorModel" hidden>
+      <div class="viz-deck">
+        <section aria-labelledby="decisionHeading">
+          <h2 id="decisionHeading">Policy Variables</h2>
+          <div class="simulator-decisions" id="decisionGrid"></div>
+        </section>
+
+        <section class="simulator-indicators" aria-labelledby="indicatorHeading">
+          <h2 id="indicatorHeading">Indicators</h2>
+          <div class="metric-cards" id="metricCards"></div>
+        </section>
+      </div>
+
+      <div class="card chart-box" id="chartBox">
+        <canvas id="radarChart" aria-label="Policy outcome radar chart"></canvas>
+      </div>
+
+      <section class="active-rules card" aria-labelledby="tradeoffHeading">
+        <h2 id="tradeoffHeading">What Changes</h2>
+        <div id="scoreComparison" aria-live="polite"></div>
+      </section>
+
+      <section class="active-rules card" aria-labelledby="ruleHeading">
+        <h2 id="ruleHeading">Active Rules <span class="rule-count" id="ruleCount"></span></h2>
+        <div class="rule-grid" id="ruleList"></div>
+      </section>
+      <p class="simulator-note">Indicator scores use hypothetical weights to illustrate ethical trade-offs. Open a score calculation to see its baseline, the effect of each matching rule, and any shared scaling.</p>
     </div>
-
-    <!-- Top Visualizer Deck: Radar + 6 Scorecards -->
-    <section class="viz-deck" aria-label="Consequence Dashboard">
-      <div class="card chart-box">
-        <canvas id="radarChart" aria-label="Ethical Consequence Radar Chart"></canvas>
-      </div>
-      <div class="metric-cards" id="metricCards"></div>
-    </section>
-
-    <!-- Bottom 3x2 Decision Control Grid -->
-    <section aria-label="Policy Decision Controls">
-      <h2 style="margin-bottom: 0.9rem;">Policy Decision Levers (6 Variables)</h2>
-      <div class="grid-3" id="decisionGrid"></div>
-    </section>
-
-    <!-- Tabbed Ethical Briefing Drawer -->
-    <section class="briefing-box" aria-label="Live Ethical Briefing">
-      <div class="tab-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tab-stakeholders">1. Who Gains &amp; Who Loses</button>
-        <button type="button" class="tab-btn" data-tab="tab-interactions">2. Active Variable Interactions (<span id="interactionCount">0</span>)</button>
-        <button type="button" class="tab-btn" data-tab="tab-tradeoffs">3. Core Ethical Trade-Off</button>
-      </div>
-      <div class="tab-panel active" id="tab-stakeholders">
-        <ul class="briefing-list" id="stakeholderList"></ul>
-      </div>
-      <div class="tab-panel" id="tab-interactions">
-        <div id="interactionList"></div>
-      </div>
-      <div class="tab-panel" id="tab-tradeoffs">
-        <p id="tradeoffSummary" style="font-size: 0.96rem; line-height: 1.7; color: #F1F5F9;"></p>
-      </div>
-    </section>
   </main>
 
   <footer>
-    Note: Indicator scores (0–100, baseline = 50) model directional ethical trade-offs grounded in Philippine social protection literature rather than predictive forecasts.
+    <p>&copy; 2026 On the Level · Ayuda PH</p>
+    <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
 
-  <script src="simulator.js"></script>
+  <script src="records-cache.js"></script>
+  <script src="model-data.js?v=82e682dd"></script>
+  <script src="simulator.js?v=d7d4ddaf"></script>
 </body>
 </html>
