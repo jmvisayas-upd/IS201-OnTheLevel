@@ -1,13 +1,11 @@
-import { timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 
-const { RECORDS_USERNAME, RECORDS_PASSWORD, RECORDS_PROXY_TOKEN } = process.env;
-if (!RECORDS_USERNAME || !RECORDS_PASSWORD || !RECORDS_PROXY_TOKEN) {
-  throw new Error('Set RECORDS_USERNAME, RECORDS_PASSWORD, and RECORDS_PROXY_TOKEN.');
+const { RECORDS_USERNAME, RECORDS_PASSWORD } = process.env;
+if (!RECORDS_USERNAME || !RECORDS_PASSWORD) {
+  throw new Error('Set RECORDS_USERNAME and RECORDS_PASSWORD.');
 }
 
 const upstream = 'https://snazzy-chocolate-starling-53.hostingersite.com/';
-const expectedAuthorization = Buffer.from(`Bearer ${RECORDS_PROXY_TOKEN}`);
 const cacheDurationMs = 60_000;
 let cachedRecords;
 let refresh;
@@ -79,24 +77,17 @@ createServer(async (request, response) => {
   if (request.headers.origin === 'null') {
     response.setHeader('Access-Control-Allow-Origin', 'null');
     response.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-    response.setHeader('Access-Control-Allow-Headers', 'Authorization');
   }
 
   function send(status, body) {
     response.writeHead(status).end(body);
   }
 
-  if (request.url !== '/records') return send(404, '{"error":"Not found"}');
+  if (request.url !== '/api/v1/is201/data') return send(404, '{"error":"Not found"}');
   if (request.method === 'OPTIONS') return send(204);
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET, OPTIONS');
     return send(405, '{"error":"Method not allowed"}');
-  }
-
-  const authorization = Buffer.from(request.headers.authorization ?? '');
-  if (authorization.length !== expectedAuthorization.length ||
-      !timingSafeEqual(authorization, expectedAuthorization)) {
-    return send(401, '{"error":"Unauthorized"}');
   }
 
   try {

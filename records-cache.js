@@ -1,11 +1,6 @@
 (async () => {
-  const token = window.IS201_RECORDS_TOKEN;
-  if (!token) return;
-
   try {
-    const response = await fetch('https://is201-api.brtly.ph/records', {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const response = await fetch('https://is201-api.brtly.ph/api/v1/is201/data');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const records = await response.json();
