@@ -423,6 +423,13 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 }
 @media (max-width: 900px) { .viz-deck { grid-template-columns: minmax(0, 1fr); } }
 
+@media (min-width: 901px) and (min-height: 720px) {
+  .simulator-indicators {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
 .simulator-decisions {
   display: grid;
   gap: 0.85rem;
