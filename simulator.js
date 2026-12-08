@@ -67,7 +67,7 @@ function mountSimulator({ variables, indicators, rules }) {
       const meter = element('div', null, 'meter-track');
       const fill = element('div', null, 'meter-fill');
       fill.style.width = `${score}%`;
-      fill.style.backgroundColor = score >= 65 ? '#15803D' : score >= 40 ? '#D97706' : '#B91C1C';
+      fill.style.backgroundColor = score >= 65 ? '#15803D' : score >= 40 ? 'var(--accent)' : '#B91C1C';
       if (meterObserver) {
         meter.classList.add('meter-pending');
         meterObserver.observe(meter);
@@ -113,7 +113,7 @@ function mountSimulator({ variables, indicators, rules }) {
             data: values,
             backgroundColor: 'rgba(19, 78, 74, 0.18)',
             borderColor: '#134E4A',
-            pointBackgroundColor: '#D97706'
+            pointBackgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
           }]
         },
         options: {
