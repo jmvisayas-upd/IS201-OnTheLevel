@@ -43,7 +43,7 @@
   <main class="container">
     <section class="hero">
       <h1>How the Model Works</h1>
-      <p class="lead">Each indicator starts at its baseline, then adds the effects of all matching rules. If any raw total falls outside 0–100, the simulator maps the expanded range back to 0–100 using the same scale for every indicator. This preserves the relative distances between scores.</p>
+      <p class="lead">Each indicator starts at its baseline, then adds the effects of all matching rules. If any raw total falls outside 0–100, the simulator reduces every change from baseline by the same factor until all scores fit. Baselines stay fixed, and the relative size of each gain or loss is preserved.</p>
     </section>
 
     <p id="modelStatus" role="status">Loading model data…</p>
@@ -85,7 +85,7 @@
     <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
   <script src="records-cache.js"></script>
-  <script src="model-data.js?v=e7709bc1"></script>
+  <script src="model-data.js?v=19404467"></script>
   <script src="model.js?v=9379f53f"></script>
 </body>
 </html>

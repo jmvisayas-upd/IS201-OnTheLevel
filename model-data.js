@@ -10,9 +10,9 @@ function modelFromRecords(records) {
       const options = data.options.filter(option => option?.id && option.label);
       if (options.length) variables.set(id, { ...data, options });
     }
-    if (kind === 'indicators' && data.baseline != null &&
-        data.baseline !== '' && Number.isFinite(Number(data.baseline))) {
-      indicators.set(id, { ...data, baseline: Number(data.baseline) });
+    if (kind === 'indicators' && data.baseline != null && data.baseline !== '') {
+      const baseline = Number(data.baseline);
+      if (baseline >= 0 && baseline <= 100) indicators.set(id, { ...data, baseline });
     }
   }
 
@@ -45,18 +45,17 @@ function scoreModel(indicators, rules, selections) {
     result.total += delta;
     result.deltas.push(delta);
   }
-  // Expand the shared raw range only when an indicator falls outside 0–100.
-  let lower = 0;
-  let upper = 100;
-  for (const { total } of results.values()) {
-    lower = Math.min(lower, total);
-    upper = Math.max(upper, total);
+  let scale = 1;
+  for (const { baseline, total } of results.values()) {
+    if (total > 100) scale = Math.min(scale, (100 - baseline) / (total - baseline));
+    if (total < 0) scale = Math.min(scale, baseline / (baseline - total));
   }
-  const scaled = lower !== 0 || upper !== 100;
   for (const result of results.values()) {
-    result.score = scaled ? ((result.total - lower) / (upper - lower)) * 100 : result.total;
+    const adjusted = result.baseline + (result.total - result.baseline) * scale;
+    // Guard against floating-point rounding at a boundary.
+    result.score = Math.min(100, Math.max(0, adjusted));
   }
-  return { results, activeRules, lower, upper, scaled };
+  return { results, activeRules, scale };
 }
 
 function describeRuleConditions({ conditions }, variables, includeVariable = false) {

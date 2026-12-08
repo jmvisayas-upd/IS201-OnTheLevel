@@ -5,6 +5,7 @@ function mountSimulator({ variables, indicators, rules }) {
   let meterObserver;
   let previousScoring;
   const formatScore = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format;
+  const formatScale = new Intl.NumberFormat('en', { maximumSignificantDigits: 6 }).format;
 
   for (const [id, variable] of variables) {
     const card = element('article', null, 'decision-card');
@@ -52,7 +53,8 @@ function mountSimulator({ variables, indicators, rules }) {
     }
 
     const scoring = scoreModel(indicators, rules, selections);
-    const { results, activeRules, lower, upper, scaled } = scoring;
+    const { results, activeRules, scale } = scoring;
+    const scaled = scale < 1;
     const cards = [];
     for (const [id, indicator] of indicators) {
       const { baseline, total, deltas, score } = results.get(id);
@@ -76,7 +78,7 @@ function mountSimulator({ variables, indicators, rules }) {
       trace.append(element('summary', 'Score calculation'),
         element('p', `Baseline ${formatScore(baseline)}${calculation} = ${formatScore(total)}${scaled ? ' raw points' : ''}${deltas.length ? '' : ' (no matching rules)'}`));
       if (scaled) {
-        trace.append(element('p', `Shared scale: (${formatScore(total)} − (${formatScore(lower)})) ÷ (${formatScore(upper)} − (${formatScore(lower)})) × 100 = ${formatScore(score)}`));
+        trace.append(element('p', `Adjusted score: ${formatScore(baseline)} + (${formatScore(total)} − ${formatScore(baseline)}) × ${formatScale(scale)} = ${formatScore(score)}`));
       }
       card.append(trace);
       cards.push(card);
@@ -130,7 +132,7 @@ function mountSimulator({ variables, indicators, rules }) {
     }
   }
 
-  function renderComparison({ results, scaled }, previous) {
+  function renderComparison({ results, scale }, previous) {
     const comparison = document.getElementById('scoreComparison');
     const higher = element('ul');
     const lower = element('ul');
@@ -143,7 +145,7 @@ function mountSimulator({ variables, indicators, rules }) {
     }
 
     const context = previous ? 'Compared with your previous policy choices.' : 'Compared with the indicator baselines.';
-    const scalingNote = scaled || previous?.scaled
+    const scalingNote = scale < 1 || previous?.scale < 1
       ? ' Changes can include the effect of rescaling all indicators together.'
       : '';
     const note = element('p', context + scalingNote, 'tradeoff-context');
