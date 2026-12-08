@@ -474,9 +474,6 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   z-index: 1;
   inset-block-start: 0;
   inset-inline-end: 0;
-  padding-inline: 0.3rem;
-  border-radius: 5px;
-  background: var(--surface);
   font-size: 0.9rem;
   font-weight: 800;
   white-space: nowrap;
