@@ -45,10 +45,16 @@ function scoreModel(indicators, rules, selections) {
     result.total += delta;
     result.deltas.push(delta);
   }
+  // Allow a few floating-point units at the 0–100 score scale.
+  const boundaryTolerance = 4 * Number.EPSILON * 100;
   let scale = 1;
   for (const { baseline, total } of results.values()) {
-    if (total > 100) scale = Math.min(scale, (100 - baseline) / (total - baseline));
-    if (total < 0) scale = Math.min(scale, baseline / (baseline - total));
+    if (total - 100 > boundaryTolerance) {
+      scale = Math.min(scale, (100 - baseline) / (total - baseline));
+    }
+    if (total < -boundaryTolerance) {
+      scale = Math.min(scale, baseline / (baseline - total));
+    }
   }
   for (const result of results.values()) {
     const adjusted = result.baseline + (result.total - result.baseline) * scale;
