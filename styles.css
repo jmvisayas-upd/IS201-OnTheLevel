@@ -478,15 +478,23 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   font-weight: 800;
   white-space: nowrap;
   pointer-events: none;
-  animation: score-change-rise 850ms ease-out both;
+  animation: score-change-drift 850ms ease-out both;
 }
-.metric-score-change-positive { color: var(--success); }
-.metric-score-change-negative { color: var(--danger); }
-@keyframes score-change-rise {
-  0% { opacity: 0; transform: translateY(0.2rem); }
+.metric-score-change-positive {
+  --score-change-start: -0.2rem;
+  --score-change-end: 1.9rem;
+  color: var(--success);
+}
+.metric-score-change-negative {
+  --score-change-start: 0.2rem;
+  --score-change-end: -1.9rem;
+  color: var(--danger);
+}
+@keyframes score-change-drift {
+  0% { opacity: 0; transform: translateY(var(--score-change-start)); }
   18% { opacity: 1; }
   55% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-1.9rem); }
+  100% { opacity: 0; transform: translateY(var(--score-change-end)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .metric-score-change { display: none; }
