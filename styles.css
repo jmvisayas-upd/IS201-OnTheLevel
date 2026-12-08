@@ -343,6 +343,9 @@ th, td {
 th { background: var(--primary); color: #fff; font-weight: 700; }
 tr:nth-child(even) td { background: #F8FAFC; }
 
+.contribution-list { margin: 0; padding-inline-start: 1.15rem; }
+.contribution-list li + li { margin-top: 0.3rem; }
+
 /* Video Placeholder */
 .video-frame {
   aspect-ratio: 16 / 9;
