@@ -6,8 +6,8 @@
   <title>AyudaSim PH — Policy Simulator | IS 201</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="theme.js?v=2515e989"></script>
-  <link rel="stylesheet" href="styles.css?v=85b63f0c" />
+  <script src="theme.js?v=dbf92675"></script>
+  <link rel="stylesheet" href="styles.css?v=6cf84ebe" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="navigation.js" defer></script>
 </head>
@@ -27,14 +27,14 @@
         <a href="model.html"><span class="nav-step" aria-hidden="true">3</span>How the Model Works</a>
         <a href="about.html"><span class="nav-step" aria-hidden="true">4</span>References, AI &amp; Team</a>
       </nav>
-      <div class="theme-picker">
-        <span class="theme-picker-icon" aria-hidden="true">◐</span>
-        <select id="themeMode" aria-label="Color theme">
-          <option value="day">Day</option>
-          <option value="night">Night</option>
-          <option value="auto" selected>Auto</option>
-        </select>
-      </div>
+      <details class="theme-picker">
+        <summary aria-label="Color theme"><span aria-hidden="true">◐</span></summary>
+        <div class="theme-popover" role="group" aria-label="Theme options">
+          <button type="button" class="theme-option" value="day" aria-pressed="false">Day</button>
+          <button type="button" class="theme-option" value="night" aria-pressed="false">Night</button>
+          <button type="button" class="theme-option" value="auto" aria-pressed="true">Auto</button>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -65,10 +65,14 @@
         <h2 id="ruleHeading">Active Rules <span class="rule-count" id="ruleCount"></span></h2>
         <div class="rule-grid" id="ruleList"></div>
       </section>
+      <p class="simulator-note">Indicator scores model directional ethical trade-offs.</p>
     </div>
   </main>
 
-  <footer>Indicator scores model directional ethical trade-offs.</footer>
+  <footer>
+    <p>&copy; 2026 On the Level · Ayuda PH</p>
+    <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
+  </footer>
 
   <script src="records-cache.js"></script>
   <script src="model-data.js?v=978f6c4"></script>

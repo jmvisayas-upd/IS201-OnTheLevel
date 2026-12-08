@@ -148,32 +148,58 @@ header.topbar {
   grid-area: theme;
   justify-self: end;
 }
-.theme-picker-icon {
-  position: absolute;
-  inset-inline-start: 0.6rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--accent);
-  font-size: 1rem;
-  line-height: 1;
-  pointer-events: none;
-}
-.theme-picker select {
-  min-block-size: 2.25rem;
-  padding: 0.35rem 0.5rem 0.35rem 1.75rem;
+.theme-picker summary {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
   border: 1px solid #ffffff50;
   border-radius: 8px;
   background: var(--primary-fill);
-  color: #fff;
-  color-scheme: dark;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  list-style: none;
   cursor: pointer;
 }
-.theme-picker select:focus-visible {
+.theme-picker summary::-webkit-details-marker { display: none; }
+.theme-picker[open] summary,
+.theme-picker summary:hover { background: var(--primary-fill-hover); }
+.theme-picker summary:focus-visible,
+.theme-option:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+.theme-popover {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 0.2rem;
+  inline-size: 8rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.theme-option {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.theme-option:hover { background: var(--surface-alt); }
+.theme-option[aria-pressed="true"] {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
 }
 @media (max-width: 950px) {
   .nav-container {
@@ -526,6 +552,12 @@ tr:nth-child(even) td { background: var(--table-stripe); }
   background: #0F172A;
   border: 0;
   border-radius: 10px;
+}
+
+.simulator-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 footer {

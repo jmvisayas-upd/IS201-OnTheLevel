@@ -5,7 +5,7 @@
   const preferenceKey = 'is201.theme';
   let preference = 'auto';
   let timer;
-  let select;
+  let choices = [];
 
   function restorePreference() {
     try {
@@ -14,12 +14,14 @@
     } catch {
       // Keep the current selection if storage is unavailable.
     }
-    if (select) select.value = preference;
     updateTheme();
   }
 
   function updateTheme() {
     clearTimeout(timer);
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.value === preference));
+    }
     const now = new Date();
     const hour = now.getHours();
     const automaticNight = hour < dayStarts || hour >= nightStarts;
@@ -38,16 +40,33 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    select = document.getElementById('themeMode');
-    select.value = preference;
-    select.addEventListener('change', () => {
-      preference = select.value;
-      try {
-        localStorage.setItem(preferenceKey, preference);
-      } catch {
-        // Keep the selection for this page even if it cannot be saved.
+    const picker = document.querySelector('.theme-picker');
+    const toggle = picker.querySelector('summary');
+    choices = picker.querySelectorAll('.theme-option');
+    updateTheme();
+
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        preference = choice.value;
+        try {
+          localStorage.setItem(preferenceKey, preference);
+        } catch {
+          // Keep the selection for this page even if it cannot be saved.
+        }
+        updateTheme();
+        picker.open = false;
+        toggle.focus();
+      });
+    }
+
+    document.addEventListener('click', event => {
+      if (picker.open && !picker.contains(event.target)) picker.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        picker.open = false;
+        toggle.focus();
       }
-      updateTheme();
     });
   });
   window.addEventListener('pageshow', restorePreference);
