@@ -7,35 +7,63 @@ function mountSimulator({ variables, indicators, rules }) {
   const formatScore = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format;
   const formatScale = new Intl.NumberFormat('en', { maximumSignificantDigits: 6 }).format;
 
+  let openPicker;
+
   for (const [id, variable] of variables) {
     const card = element('article', null, 'decision-card');
-    card.append(element('h3', variable.name));
-    if (variable.description) card.append(element('p', variable.description));
+    const picker = element('details', null, 'decision-picker');
+    const trigger = element('summary', null, 'decision-trigger');
+    const first = variable.options[0];
+    const badge = element('span', first.label, 'decision-badge');
+    const icon = element('span', '⚙︎', 'decision-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    trigger.setAttribute('aria-label', `${variable.name}: ${first.label}. Change option`);
+    trigger.append(badge, icon);
+    selections.set(id, first.id);
 
     const group = element('div', null, 'option-group');
-    selections.set(id, variable.options[0].id);
-
+    if (variable.description) group.append(element('p', variable.description, 'decision-description'));
     for (const option of variable.options) {
-      const button = element('button', null, 'option-btn');
+      const button = element('button', option.label, 'option-btn');
       button.type = 'button';
-      button.append(element('strong', option.label));
-      setSelected(button, option.id === selections.get(id));
+      button.setAttribute('aria-pressed', String(option.id === first.id));
       button.addEventListener('click', () => {
+        picker.open = false;
+        trigger.focus();
+        if (selections.get(id) === option.id) return;
+
         selections.set(id, option.id);
-        for (const choice of group.children) setSelected(choice, choice === button);
+        badge.textContent = option.label;
+        trigger.setAttribute('aria-label', `${variable.name}: ${option.label}. Change option`);
+        for (const choice of group.querySelectorAll('button')) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+        }
         renderResults();
       });
       group.append(button);
     }
 
-    card.append(group);
+    picker.addEventListener('toggle', () => {
+      if (picker.open) {
+        if (openPicker && openPicker !== picker) openPicker.open = false;
+        openPicker = picker;
+      } else if (openPicker === picker) {
+        openPicker = undefined;
+      }
+    });
+    picker.append(trigger, group);
+    card.append(element('h3', variable.name), picker);
     grid.append(card);
   }
 
-  function setSelected(button, selected) {
-    button.classList.toggle('selected', selected);
-    button.setAttribute('aria-pressed', String(selected));
-  }
+  document.addEventListener('click', event => {
+    if (openPicker && !openPicker.contains(event.target)) openPicker.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !openPicker?.open) return;
+    openPicker.open = false;
+    openPicker.querySelector('summary').focus();
+  });
 
   function renderResults(animateMeters = false) {
     meterObserver?.disconnect();
