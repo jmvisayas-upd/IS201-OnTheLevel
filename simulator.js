@@ -1,41 +1,3 @@
-function modelFromRecords(records) {
-  if (!Array.isArray(records)) return null;
-
-  const variables = new Map();
-  const indicators = new Map();
-  for (const record of records) {
-    if (!record?.id || !record.data) continue;
-    const { id, kind, data } = record;
-    if (kind === 'variables' && Array.isArray(data.options)) {
-      const options = data.options.filter(option => option?.id && option.label);
-      if (options.length) variables.set(id, { ...data, options });
-    }
-    if (kind === 'indicators' && data.baseline != null &&
-        data.baseline !== '' && Number.isFinite(Number(data.baseline))) {
-      indicators.set(id, { ...data, baseline: Number(data.baseline) });
-    }
-  }
-
-  if (!variables.size || !indicators.size) return null;
-
-  const rules = records.filter(record => {
-    if (record?.kind !== 'rules' || !record.data) return false;
-    const { variable, option, indicator, delta } = record.data;
-    return indicators.has(indicator) && delta != null && delta !== '' &&
-      Number.isFinite(Number(delta)) &&
-      variables.get(variable)?.options.some(choice => choice.id === option);
-  }).map(({ data }) => ({ ...data, delta: Number(data.delta) }));
-
-  return { variables, indicators, rules };
-}
-
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text != null) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
 function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
@@ -146,10 +108,7 @@ function mountSimulator({ variables, indicators, rules }) {
 async function initializeSimulator() {
   const status = document.getElementById('modelStatus');
   try {
-    // Browsers can give distinct file:// pages separate local storage.
-    const model = modelFromRecords(readCachedRecords()) ?? modelFromRecords(await refreshRecords());
-    if (!model) throw new Error('The records did not contain a usable model.');
-    mountSimulator(model);
+    mountSimulator(await loadModel());
     status.hidden = true;
   } catch (error) {
     status.textContent = 'Simulator data could not be loaded. Check your connection and reload this page.';
