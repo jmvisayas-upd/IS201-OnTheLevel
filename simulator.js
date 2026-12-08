@@ -49,16 +49,10 @@ function mountSimulator({ variables, indicators, rules }) {
       meterObserver = undefined;
     }
 
-    const scores = new Map([...indicators].map(([id, indicator]) => [id, indicator.baseline]));
-    const activeRules = rules.filter(rule => selections.get(rule.variable) === rule.option);
-    for (const rule of activeRules) {
-      scores.set(rule.indicator, scores.get(rule.indicator) + rule.delta);
-    }
-
+    const { results, activeRules } = scoreModel(indicators, rules, selections);
     const cards = [];
     for (const [id, indicator] of indicators) {
-      const score = Math.min(100, Math.max(0, scores.get(id)));
-      scores.set(id, score);
+      const { baseline, total, deltas, score } = results.get(id);
       const card = element('div', null, 'metric-card');
       if (indicator.area) card.append(element('span', indicator.area, 'pill pill-other'));
       const top = element('div', null, 'metric-top');
@@ -74,17 +68,21 @@ function mountSimulator({ variables, indicators, rules }) {
       }
       meter.append(fill);
       card.append(top, meter, element('p', indicator.description, 'metric-desc'));
+      const calculation = deltas.map(delta => ` ${delta < 0 ? '−' : '+'} ${Math.abs(delta)}`).join('');
+      const outcome = total === score ? `= ${score}` : `= ${total}, capped to ${score}`;
+      const trace = element('details', null, 'score-trace');
+      trace.append(element('summary', 'Score calculation'),
+        element('p', `Baseline ${baseline}${calculation} ${outcome}${deltas.length ? '' : ' (no matching rules)'}`));
+      card.append(trace);
       cards.push(card);
     }
     document.getElementById('metricCards').replaceChildren(...cards);
     document.getElementById('ruleCount').textContent = activeRules.length;
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
-      const variable = variables.get(rule.variable);
-      const choice = variable.options.find(option => option.id === rule.option);
       const card = element('article', null, 'rule-card');
       const header = element('div', null, 'rule-card-header');
       const title = element('div');
-      title.append(element('p', choice.label, 'rule-option'),
+      title.append(element('p', describeRuleConditions(rule, variables), 'rule-option'),
         element('h3', indicators.get(rule.indicator).name));
       const sign = rule.delta > 0 ? '+' : '';
       const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
@@ -99,7 +97,7 @@ function mountSimulator({ variables, indicators, rules }) {
       return;
     }
 
-    const values = [...scores.values()];
+    const values = [...results.values()].map(result => result.score);
     if (chart) {
       chart.data.datasets[0].data = values;
       chart.update();

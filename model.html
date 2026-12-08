@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=b4f45e75" />
+  <link rel="stylesheet" href="styles.css?v=a1a58be8" />
   <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
 <body>
@@ -62,8 +62,7 @@
           <table aria-labelledby="rulesHeading">
             <thead>
               <tr>
-                <th scope="col">Variable</th>
-                <th scope="col">Selected option</th>
+                <th scope="col">Matching conditions</th>
                 <th scope="col">Indicator</th>
                 <th scope="col">Score change</th>
                 <th scope="col">Rationale</th>
@@ -73,6 +72,11 @@
           </table>
         </div>
       </section>
+      <section class="card active-rules" aria-labelledby="limitationsHeading">
+        <h2 id="limitationsHeading">Assumptions and Limitations</h2>
+        <p>Baselines and rule weights are hypothetical points on a 0–100 scale. The total describes the direction of the modeled trade-offs. It cannot predict actual outcomes, costs, or who will receive assistance.</p>
+        <p>The same rules apply across the selected scenario. The model does not vary effects by household or locality, so the scores can hide differences in financial access, infrastructure, and administrative capacity.</p>
+      </section>
     </div>
   </main>
 
@@ -81,7 +85,7 @@
     <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
   <script src="records-cache.js"></script>
-  <script src="model-data.js?v=978f6c4"></script>
-  <script src="model.js"></script>
+  <script src="model-data.js?v=de43f504"></script>
+  <script src="model.js?v=9379f53f"></script>
 </body>
 </html>

@@ -18,15 +18,45 @@ function modelFromRecords(records) {
 
   if (!variables.size || !indicators.size) return null;
 
-  const rules = records.filter(record => {
-    if (record?.kind !== 'rules' || !record.data) return false;
-    const { variable, option, indicator, delta } = record.data;
-    return indicators.has(indicator) && delta != null && delta !== '' &&
-      Number.isFinite(Number(delta)) &&
-      variables.get(variable)?.options.some(choice => choice.id === option);
-  }).map(({ data }) => ({ ...data, delta: Number(data.delta) }));
+  const rules = [];
+  for (const record of records) {
+    if (record?.kind !== 'rules' || !record.data) continue;
+    const data = record.data;
+    const { variable, option, indicator, delta } = data;
+    const conditions = data.conditions ?? [{ variable, option }];
+    if (!indicators.has(indicator) || delta == null || delta === '' ||
+        !Number.isFinite(Number(delta)) || !Array.isArray(conditions) || !conditions.length ||
+        conditions.some(condition => !variables.get(condition?.variable)?.options.some(
+          choice => choice.id === condition.option
+        )) || new Set(conditions.map(condition => condition.variable)).size !== conditions.length) continue;
+    rules.push({ ...data, conditions, delta: Number(delta) });
+  }
 
   return { variables, indicators, rules };
+}
+
+function scoreModel(indicators, rules, selections) {
+  const results = new Map([...indicators].map(([id, { baseline }]) =>
+    [id, { baseline, total: baseline, deltas: [] }]));
+  const activeRules = rules.filter(rule =>
+    rule.conditions.every(({ variable, option }) => selections.get(variable) === option));
+  for (const { indicator, delta } of activeRules) {
+    const result = results.get(indicator);
+    result.total += delta;
+    result.deltas.push(delta);
+  }
+  for (const result of results.values()) {
+    result.score = Math.min(100, Math.max(0, result.total));
+  }
+  return { results, activeRules };
+}
+
+function describeRuleConditions({ conditions }, variables, includeVariable = false) {
+  return conditions.map(({ variable, option }) => {
+    const { name, options } = variables.get(variable);
+    const label = options.find(choice => choice.id === option).label;
+    return includeVariable ? `${name}: ${label}` : label;
+  }).join(' + ');
 }
 
 function element(tag, text, className) {

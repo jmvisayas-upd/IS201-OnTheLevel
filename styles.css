@@ -484,6 +484,8 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   }
 }
 .metric-desc { font-size: 0.78rem; color: var(--muted); }
+.score-trace { margin-top: 0.5rem; color: var(--muted); font-size: 0.78rem; }
+.score-trace summary { color: var(--primary); cursor: pointer; font-weight: 700; }
 
 /* Decision Cards */
 .decision-card {
