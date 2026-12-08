@@ -2,6 +2,7 @@ function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
   let chart;
+  let meterObserver;
 
   for (const [id, variable] of variables) {
     const card = element('article', null, 'decision-card');
@@ -33,7 +34,21 @@ function mountSimulator({ variables, indicators, rules }) {
     button.setAttribute('aria-pressed', String(selected));
   }
 
-  function renderResults() {
+  function renderResults(animateMeters = false) {
+    meterObserver?.disconnect();
+    if (animateMeters && typeof IntersectionObserver === 'function' &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      meterObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.replace('meter-pending', 'meter-animating');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.25 });
+    } else {
+      meterObserver = undefined;
+    }
+
     const scores = new Map([...indicators].map(([id, indicator]) => [id, indicator.baseline]));
     const activeRules = rules.filter(rule => selections.get(rule.variable) === rule.option);
     for (const rule of activeRules) {
@@ -53,6 +68,10 @@ function mountSimulator({ variables, indicators, rules }) {
       const fill = element('div', null, 'meter-fill');
       fill.style.width = `${score}%`;
       fill.style.backgroundColor = score >= 65 ? '#15803D' : score >= 40 ? '#D97706' : '#B91C1C';
+      if (meterObserver) {
+        meter.classList.add('meter-pending');
+        meterObserver.observe(meter);
+      }
       meter.append(fill);
       card.append(top, meter, element('p', indicator.description, 'metric-desc'));
       cards.push(card);
@@ -102,7 +121,7 @@ function mountSimulator({ variables, indicators, rules }) {
   }
 
   document.getElementById('simulatorModel').hidden = false;
-  renderResults();
+  renderResults(true);
 }
 
 async function initializeSimulator() {

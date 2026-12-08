@@ -239,7 +239,21 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 .meter-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.25s ease, background 0.25s ease;
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter-fill {
+    background-image: linear-gradient(to bottom, #ffffff44, transparent 55%, #00000026);
+  }
+  .meter-pending .meter-fill { transform: scaleX(0); }
+  .meter-animating .meter-fill {
+    animation: meter-reveal 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes meter-reveal {
+    from { transform: perspective(140px) rotateX(-68deg) scale3d(0, 0.7, 1); }
+    72% { transform: perspective(140px) rotateX(9deg) scale3d(0.97, 1, 1); }
+    to { transform: perspective(140px) rotateX(0) scale3d(1, 1, 1); }
+  }
 }
 .metric-desc { font-size: 0.78rem; color: var(--muted); }
 
