@@ -6,7 +6,7 @@
   <title>AyudaSim PH — Home | IS 201 Ethics Simulator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=bc705279" />
+  <link rel="stylesheet" href="styles.css?v=a7b4e562" />
 </head>
 <body>
   <header class="topbar">
@@ -46,17 +46,15 @@
         <p>See how policy choices shape social assistance outcomes in the simulator.</p>
         <a class="btn btn-outline" href="https://www.youtube.com/watch?v=KtuA6Qylpyo">Watch on YouTube</a>
       </div>
-        <template id="walkthroughPlayer">
-          <iframe
-            class="video-frame"
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/KtuA6Qylpyo?si=GQIXAi_f28V2iL8O"
-            title="Sample project walkthrough video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
-        </template>
+      <iframe
+        class="video-frame"
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/KtuA6Qylpyo?si=GQIXAi_f28V2iL8O"
+        title="Sample project walkthrough video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
     </section>
 
     <section style="margin-bottom: 2rem;">
@@ -121,10 +119,6 @@
   <script src="records-cache.js"></script>
   <script>
     refreshRecords().catch(error => console.warn(error.message));
-    if (location.protocol === 'https:' || location.protocol === 'http:') {
-      const player = document.getElementById('walkthroughPlayer');
-      player.replaceWith(player.content.cloneNode(true));
-    }
   </script>
 </body>
 </html>
