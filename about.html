@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=a56b1d9c" />
-  <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=b4f45e75" />
+  <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -20,7 +20,10 @@
           <span class="brand-course">IS201</span>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="primaryNavigation" class="nav-links" aria-label="Primary Navigation">
         <a href="index.html"><span class="nav-step" aria-hidden="true">1</span>Home</a>
         <a href="simulator.html"><span class="nav-step" aria-hidden="true">2</span>Simulator</a>
         <a href="model.html"><span class="nav-step" aria-hidden="true">3</span>How the Model Works</a>
