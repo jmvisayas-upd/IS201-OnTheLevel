@@ -37,6 +37,16 @@ header.topbar {
   z-index: 100;
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.topbar.is-scrolled {
+    background: rgb(19 78 74 / 87%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header.topbar { transition: background-color 180ms ease; }
+}
 .nav-container {
   max-width: 1220px;
   margin: 0 auto;
