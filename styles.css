@@ -61,7 +61,22 @@ header.topbar {
   height: 3rem;
   object-fit: contain;
 }
+.brand-label {
+  display: grid;
+  justify-items: start;
+  gap: 0.22rem;
+  line-height: 1.15;
+}
 .brand-title { font-weight: 700; font-size: 1.1rem; }
+.brand-course {
+  padding: 0.15rem 0.38rem;
+  border: 1px solid #ffffff45;
+  border-radius: 0.3rem;
+  background: #ffffff14;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+}
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .nav-links a {
   display: inline-flex;
