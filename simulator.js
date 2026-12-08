@@ -1,87 +1,43 @@
 function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
-  const metrics = document.getElementById('metricCards');
-  const relatedVariables = new Map([...indicators.keys()].map(id => [id, new Set()]));
-  const badgeVariables = new Map();
-  let openPicker;
+  const grid = document.getElementById('decisionGrid');
   let chart;
   let meterObserver;
   let previousScoring;
   const formatScore = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format;
   const formatScale = new Intl.NumberFormat('en', { maximumSignificantDigits: 6 }).format;
 
-  for (const [id, variable] of variables) selections.set(id, variable.options[0].id);
-  for (const rule of rules) {
-    for (const { variable } of rule.conditions) relatedVariables.get(rule.indicator).add(variable);
-  }
+  for (const [id, variable] of variables) {
+    const card = element('article', null, 'decision-card');
+    card.append(element('h3', variable.name));
+    if (variable.description) card.append(element('p', variable.description));
 
-  function closePicker(restoreFocus = false) {
-    if (!openPicker?.open) return;
-    openPicker.open = false;
-    if (restoreFocus) openPicker.querySelector('summary').focus();
-    openPicker = undefined;
-  }
+    const group = element('div', null, 'option-group');
+    selections.set(id, variable.options[0].id);
 
-  document.addEventListener('click', event => {
-    if (openPicker && !openPicker.contains(event.target)) closePicker();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closePicker(true);
-  });
-
-  function createPolicyPicker(id, indicator) {
-    const linked = relatedVariables.get(id);
-    const ordered = [...linked, ...[...variables.keys()].filter(variable => !linked.has(variable))];
-    const badgeVariableId = badgeVariables.get(id) ?? ordered[0];
-    const badgeVariable = variables.get(badgeVariableId);
-    const selectedOption = badgeVariable.options.find(option => option.id === selections.get(badgeVariableId));
-    const picker = element('details', null, 'metric-policy');
-    const trigger = element('summary', null, 'metric-policy-trigger');
-    trigger.setAttribute('aria-label', `Policy options for ${indicator.name}. ${badgeVariable.name}: ${selectedOption.label}`);
-    const badge = element('span', selectedOption.label, 'metric-policy-badge');
-    badge.title = `${badgeVariable.name}: ${selectedOption.label}`;
-    const icon = element('span', '⚙︎', 'metric-policy-icon');
-    icon.setAttribute('aria-hidden', 'true');
-    trigger.append(badge, icon);
-    picker.addEventListener('toggle', () => {
-      if (!picker.isConnected) return;
-      if (picker.open) {
-        if (openPicker && openPicker !== picker) closePicker();
-        openPicker = picker;
-      } else if (openPicker === picker) {
-        openPicker = undefined;
-      }
-    });
-
-    const panel = element('div', null, 'metric-policy-popover');
-    for (const variableId of ordered) {
-      const variable = variables.get(variableId);
-      const field = element('label', null, 'metric-policy-field');
-      field.append(element('span', variable.name));
-      const select = element('select');
-      for (const option of variable.options) {
-        const entry = element('option', option.label);
-        entry.value = option.id;
-        select.append(entry);
-      }
-      select.value = selections.get(variableId);
-      select.addEventListener('change', () => {
-        selections.set(variableId, select.value);
-        badgeVariables.set(id, variableId);
-        for (const [indicatorId, related] of relatedVariables) {
-          if (related.has(variableId)) badgeVariables.set(indicatorId, variableId);
-        }
-        renderResults(false, id);
+    for (const option of variable.options) {
+      const button = element('button', null, 'option-btn');
+      button.type = 'button';
+      button.append(element('strong', option.label));
+      setSelected(button, option.id === selections.get(id));
+      button.addEventListener('click', () => {
+        selections.set(id, option.id);
+        for (const choice of group.children) setSelected(choice, choice === button);
+        renderResults();
       });
-      field.append(select);
-      panel.append(field);
+      group.append(button);
     }
 
-    picker.append(trigger, panel);
-    return picker;
+    card.append(group);
+    grid.append(card);
   }
 
-  function renderResults(animateMeters = false, restorePickerFor) {
+  function setSelected(button, selected) {
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+
+  function renderResults(animateMeters = false) {
     meterObserver?.disconnect();
     if (animateMeters && typeof IntersectionObserver === 'function' &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -100,10 +56,9 @@ function mountSimulator({ variables, indicators, rules }) {
     const { results, activeRules, scale } = scoring;
     const scaled = scale < 1;
     const cards = [];
-    let restoredTrigger;
     for (const [id, indicator] of indicators) {
       const { baseline, total, deltas, score } = results.get(id);
-      const card = element('article', null, 'metric-card');
+      const card = element('div', null, 'metric-card');
       if (indicator.area) card.append(element('span', indicator.area, 'pill pill-other'));
       const top = element('div', null, 'metric-top');
       const scoreClass = score >= 65 ? 'score-high' : score >= 40 ? 'score-mid' : 'score-low';
@@ -117,15 +72,7 @@ function mountSimulator({ variables, indicators, rules }) {
         meterObserver.observe(meter);
       }
       meter.append(fill);
-      const picker = createPolicyPicker(id, indicator);
-      if (id === restorePickerFor) restoredTrigger = picker.querySelector('summary');
-      card.append(top, picker, meter, element('p', indicator.description, 'metric-desc'));
-      const previousScore = previousScoring?.results.get(id).score;
-      if (previousScore !== undefined && previousScore !== score && typeof fill.animate === 'function' &&
-          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        fill.animate([{ width: `${previousScore}%` }, { width: `${score}%` }],
-          { duration: 300, easing: 'ease-out' });
-      }
+      card.append(top, meter, element('p', indicator.description, 'metric-desc'));
       const calculation = deltas.map(delta => ` ${delta < 0 ? '−' : '+'} ${formatScore(Math.abs(delta))}`).join('');
       const trace = element('details', null, 'score-trace');
       trace.append(element('summary', 'Score calculation'),
@@ -136,9 +83,7 @@ function mountSimulator({ variables, indicators, rules }) {
       card.append(trace);
       cards.push(card);
     }
-    openPicker = undefined;
-    metrics.replaceChildren(...cards);
-    restoredTrigger?.focus({ preventScroll: true });
+    document.getElementById('metricCards').replaceChildren(...cards);
     renderComparison(scoring, previousScoring);
     previousScoring = scoring;
     document.getElementById('ruleCount').textContent = activeRules.length;

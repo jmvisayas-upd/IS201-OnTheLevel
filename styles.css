@@ -438,8 +438,6 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 @media (max-width: 560px) { .metric-cards { grid-template-columns: 1fr; } }
 
 .metric-card {
-  min-inline-size: 0;
-  position: relative;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.9rem 1rem;
@@ -450,69 +448,6 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem;
-}
-.metric-card:has(.metric-policy[open]) { z-index: 2; }
-.metric-policy {
-  display: flex;
-  justify-content: flex-end;
-  margin-block: 0.15rem 0.45rem;
-}
-.metric-policy-trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-block-size: 2.25rem;
-  max-inline-size: 100%;
-  color: var(--primary);
-  cursor: pointer;
-  list-style: none;
-}
-.metric-policy-trigger::-webkit-details-marker { display: none; }
-.metric-policy-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.metric-policy-badge {
-  min-inline-size: 0;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  background: var(--primary-tint);
-  color: var(--primary);
-  font-size: 0.73rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.metric-policy-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1; }
-.metric-policy-popover {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: calc(100% + 0.3rem);
-  inset-inline-end: 0;
-  inline-size: min(100%, 21rem);
-  max-block-size: min(55vh, 23rem);
-  overflow: auto;
-  display: grid;
-  gap: 0.7rem;
-  padding: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.metric-policy-field {
-  display: grid;
-  gap: 0.2rem;
-  min-inline-size: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.metric-policy-field select {
-  inline-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 2.25rem;
-  padding: 0.3rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
 }
 .metric-score {
   font-size: 1.45rem;
