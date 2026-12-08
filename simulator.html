@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=acf0d149" />
+  <link rel="stylesheet" href="styles.css?v=0549a6e0" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
@@ -46,7 +46,7 @@
       <div class="eyebrow">Interactive Policy Sandbox</div>
       <h1>Philippine Social Assistance Distribution Simulator</h1>
       <p class="lead">
-        Use the settings icon on a policy tile to change that variable’s option and see its affected indicator scores.
+        Use the settings icon on a score tile to change policy options and see the scores update.
       </p>
     </section>
 
@@ -56,13 +56,8 @@
         <div class="card chart-box" id="chartBox">
           <canvas id="radarChart" aria-label="Policy outcome radar chart"></canvas>
         </div>
-        <div class="metric-cards" id="policyTiles"></div>
-      </section>
-
-      <details class="card outcome-summary">
-        <summary>All Indicator Scores</summary>
         <div class="metric-cards" id="metricCards"></div>
-      </details>
+      </section>
 
       <section class="active-rules card" aria-labelledby="tradeoffHeading">
         <h2 id="tradeoffHeading">What Changes</h2>
@@ -84,6 +79,6 @@
 
   <script src="records-cache.js"></script>
   <script src="model-data.js?v=19404467"></script>
-  <script src="simulator.js?v=fb754371"></script>
+  <script src="simulator.js?v=15cff244"></script>
 </body>
 </html>
