@@ -66,6 +66,9 @@ header.topbar {
 .brand-title { font-weight: 700; font-size: 1.1rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: #E2E8F0;
   text-decoration: none;
   font-size: 0.9rem;
@@ -75,7 +78,26 @@ header.topbar {
   transition: background 0.18s, color 0.18s;
 }
 .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
-.nav-links a.active { background: #fff; color: var(--primary); }
+.nav-links a[aria-current="page"] { background: #fff; color: var(--primary); }
+.nav-links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nav-step {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.35rem;
+  block-size: 1.35rem;
+  border: 1px solid #ffffff40;
+  border-radius: 0.35rem;
+  background: #ffffff14;
+  color: #fff;
+  font-size: 0.73rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.nav-links a[aria-current="page"] .nav-step {
+  border-color: transparent;
+  background: var(--primary);
+}
 
 /* Layout Container */
 main.container {
