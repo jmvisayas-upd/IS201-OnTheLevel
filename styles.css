@@ -481,8 +481,10 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   animation: score-change-drift 850ms ease-out both;
 }
 .metric-score-change-positive {
-  --score-change-start: -0.2rem;
-  --score-change-end: 1.9rem;
+  --score-change-start: -1.9rem;
+  --score-change-end: 0px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
   color: var(--success);
 }
 .metric-score-change-negative {
