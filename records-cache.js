@@ -9,7 +9,11 @@ function readCachedRecords() {
 }
 
 async function refreshRecords() {
-  const response = await fetch('https://is201-api.brtly.ph/api/v1/is201/data', {
+  const path = '/api/v1/is201/data';
+  const apiUrl = location.origin === 'https://onthelevel.brtly.ph'
+    ? path
+    : `https://is201-api.brtly.ph${path}`;
+  const response = await fetch(apiUrl, {
     cache: 'no-store'
   });
   if (!response.ok) throw new Error(`Could not load records: HTTP ${response.status}`);
