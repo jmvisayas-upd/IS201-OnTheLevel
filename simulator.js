@@ -3,7 +3,8 @@ function mountSimulator({ variables, indicators, rules }) {
   const grid = document.getElementById('decisionGrid');
   let chart;
   let meterObserver;
-  let previousResults;
+  let previousScoring;
+  const formatScore = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format;
 
   for (const [id, variable] of variables) {
     const card = element('article', null, 'decision-card');
@@ -50,7 +51,8 @@ function mountSimulator({ variables, indicators, rules }) {
       meterObserver = undefined;
     }
 
-    const { results, activeRules } = scoreModel(indicators, rules, selections);
+    const scoring = scoreModel(indicators, rules, selections);
+    const { results, activeRules, lower, upper, scaled } = scoring;
     const cards = [];
     for (const [id, indicator] of indicators) {
       const { baseline, total, deltas, score } = results.get(id);
@@ -58,7 +60,7 @@ function mountSimulator({ variables, indicators, rules }) {
       if (indicator.area) card.append(element('span', indicator.area, 'pill pill-other'));
       const top = element('div', null, 'metric-top');
       const scoreClass = score >= 65 ? 'score-high' : score >= 40 ? 'score-mid' : 'score-low';
-      top.append(element('strong', indicator.name), element('span', score, `metric-score mono ${scoreClass}`));
+      top.append(element('strong', indicator.name), element('span', formatScore(score), `metric-score mono ${scoreClass}`));
       const meter = element('div', null, 'meter-track');
       const fill = element('div', null, 'meter-fill');
       fill.style.width = `${score}%`;
@@ -69,17 +71,19 @@ function mountSimulator({ variables, indicators, rules }) {
       }
       meter.append(fill);
       card.append(top, meter, element('p', indicator.description, 'metric-desc'));
-      const calculation = deltas.map(delta => ` ${delta < 0 ? '−' : '+'} ${Math.abs(delta)}`).join('');
-      const outcome = total === score ? `= ${score}` : `= ${total}, capped to ${score}`;
+      const calculation = deltas.map(delta => ` ${delta < 0 ? '−' : '+'} ${formatScore(Math.abs(delta))}`).join('');
       const trace = element('details', null, 'score-trace');
       trace.append(element('summary', 'Score calculation'),
-        element('p', `Baseline ${baseline}${calculation} ${outcome}${deltas.length ? '' : ' (no matching rules)'}`));
+        element('p', `Baseline ${formatScore(baseline)}${calculation} = ${formatScore(total)}${scaled ? ' raw points' : ''}${deltas.length ? '' : ' (no matching rules)'}`));
+      if (scaled) {
+        trace.append(element('p', `Shared scale: (${formatScore(total)} − (${formatScore(lower)})) ÷ (${formatScore(upper)} − (${formatScore(lower)})) × 100 = ${formatScore(score)}`));
+      }
       card.append(trace);
       cards.push(card);
     }
     document.getElementById('metricCards').replaceChildren(...cards);
-    renderComparison(results, previousResults);
-    previousResults = results;
+    renderComparison(scoring, previousScoring);
+    previousScoring = scoring;
     document.getElementById('ruleCount').textContent = activeRules.length;
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
       const card = element('article', null, 'rule-card');
@@ -126,20 +130,23 @@ function mountSimulator({ variables, indicators, rules }) {
     }
   }
 
-  function renderComparison(results, previous) {
+  function renderComparison({ results, scaled }, previous) {
     const comparison = document.getElementById('scoreComparison');
     const higher = element('ul');
     const lower = element('ul');
     for (const [id, { baseline, score }] of results) {
-      const before = previous?.get(id).score ?? baseline;
-      if (score === before) continue;
+      const before = previous?.results.get(id).score ?? baseline;
+      if (formatScore(score) === formatScore(before)) continue;
       const delta = score - before;
       const list = delta > 0 ? higher : lower;
-      list.append(element('li', `${indicators.get(id).name}: ${before} → ${score} (${delta > 0 ? '+' : ''}${delta})`));
+      list.append(element('li', `${indicators.get(id).name}: ${formatScore(before)} → ${formatScore(score)} (${delta > 0 ? '+' : ''}${formatScore(delta)})`));
     }
 
     const context = previous ? 'Compared with your previous policy choices.' : 'Compared with the indicator baselines.';
-    const note = element('p', context, 'tradeoff-context');
+    const scalingNote = scaled || previous?.scaled
+      ? ' Changes can include the effect of rescaling all indicators together.'
+      : '';
+    const note = element('p', context + scalingNote, 'tradeoff-context');
     if (!higher.children.length && !lower.children.length) {
       comparison.replaceChildren(note, element('p', 'No indicator scores changed.'));
       return;

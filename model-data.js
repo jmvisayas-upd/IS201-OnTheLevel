@@ -45,10 +45,18 @@ function scoreModel(indicators, rules, selections) {
     result.total += delta;
     result.deltas.push(delta);
   }
-  for (const result of results.values()) {
-    result.score = Math.min(100, Math.max(0, result.total));
+  // Expand the shared raw range only when an indicator falls outside 0–100.
+  let lower = 0;
+  let upper = 100;
+  for (const { total } of results.values()) {
+    lower = Math.min(lower, total);
+    upper = Math.max(upper, total);
   }
-  return { results, activeRules };
+  const scaled = lower !== 0 || upper !== 100;
+  for (const result of results.values()) {
+    result.score = scaled ? ((result.total - lower) / (upper - lower)) * 100 : result.total;
+  }
+  return { results, activeRules, lower, upper, scaled };
 }
 
 function describeRuleConditions({ conditions }, variables, includeVariable = false) {

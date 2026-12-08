@@ -43,7 +43,7 @@
   <main class="container">
     <section class="hero">
       <h1>How the Model Works</h1>
-      <p class="lead">Each indicator starts at its baseline. The simulator adds the effects of the rules that match your selected options and keeps scores between 0 and 100.</p>
+      <p class="lead">Each indicator starts at its baseline, then adds the effects of all matching rules. If any raw total falls outside 0–100, the simulator maps the expanded range back to 0–100 using the same scale for every indicator. This preserves the relative distances between scores.</p>
     </section>
 
     <p id="modelStatus" role="status">Loading model data…</p>
@@ -85,7 +85,7 @@
     <p>IS 201 Final Group Project · Philippine Social Assistance Distribution</p>
   </footer>
   <script src="records-cache.js"></script>
-  <script src="model-data.js?v=de43f504"></script>
+  <script src="model-data.js?v=e7709bc1"></script>
   <script src="model.js?v=9379f53f"></script>
 </body>
 </html>
