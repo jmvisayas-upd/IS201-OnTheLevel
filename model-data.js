@@ -37,8 +37,14 @@ function element(tag, text, className) {
 }
 
 async function loadModel() {
-  // Browsers can give distinct file:// pages separate local storage.
-  const model = modelFromRecords(readCachedRecords()) ?? modelFromRecords(await refreshRecords());
-  if (!model) throw new Error('The records did not contain a usable model.');
-  return model;
+  const cachedModel = modelFromRecords(readCachedRecords());
+  try {
+    const model = modelFromRecords(await refreshRecords());
+    if (!model) throw new Error('The API did not return a usable model.');
+    return model;
+  } catch (error) {
+    if (!cachedModel) throw error;
+    console.warn('Showing the saved model because fresh records could not be loaded:', error.message);
+    return cachedModel;
+  }
 }
