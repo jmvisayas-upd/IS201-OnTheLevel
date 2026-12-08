@@ -380,20 +380,15 @@ tr:nth-child(even) td { background: #F8FAFC; }
 .contribution-list { margin: 0; padding-inline-start: 1.15rem; }
 .contribution-list li + li { margin-top: 0.3rem; }
 
-/* Video Placeholder */
+/* Walkthrough video */
 .video-frame {
-  aspect-ratio: 16 / 9;
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   background: #0F172A;
+  border: 0;
   border-radius: 10px;
-  border: 2px dashed #64748B;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #CBD5E1;
-  text-align: center;
-  padding: 1.5rem;
 }
 
 footer {
