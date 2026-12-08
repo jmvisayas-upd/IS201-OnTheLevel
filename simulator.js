@@ -105,7 +105,21 @@ function mountSimulator({ variables, indicators, rules }) {
       if (indicator.area) card.append(element('span', indicator.area, 'pill pill-other'));
       const top = element('div', null, 'metric-top');
       const scoreClass = score >= 65 ? 'score-high' : score >= 40 ? 'score-mid' : 'score-low';
-      top.append(element('strong', indicator.name), element('span', formatScore(score), `metric-score mono ${scoreClass}`));
+      const scoreDisplay = element('span', null, 'metric-score-display');
+      scoreDisplay.append(element('span', formatScore(score), `metric-score mono ${scoreClass}`));
+      const previousScore = previousScoring?.results.get(id).score;
+      if (previousScore !== undefined && !reducedMotion.matches) {
+        const delta = Number((score - previousScore).toFixed(2));
+        if (delta !== 0) {
+          const direction = delta > 0 ? 'positive' : 'negative';
+          const points = `${delta > 0 ? '+' : '−'}${formatScore(Math.abs(delta))}`;
+          const change = element('span', points, `metric-score-change metric-score-change-${direction} mono`);
+          change.setAttribute('aria-hidden', 'true');
+          change.addEventListener('animationend', () => change.remove(), { once: true });
+          scoreDisplay.append(change);
+        }
+      }
+      top.append(element('strong', indicator.name), scoreDisplay);
       const meter = element('div', null, 'meter-track');
       const fill = element('div', null, 'meter-fill');
       meterFills.set(id, fill);

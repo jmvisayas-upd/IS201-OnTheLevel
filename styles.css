@@ -468,6 +468,32 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   font-size: 1.45rem;
   font-weight: 800;
 }
+.metric-score-display { position: relative; flex-shrink: 0; }
+.metric-score-change {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  padding-inline: 0.3rem;
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: score-change-rise 850ms ease-out both;
+}
+.metric-score-change-positive { color: var(--success); }
+.metric-score-change-negative { color: var(--danger); }
+@keyframes score-change-rise {
+  0% { opacity: 0; transform: translateY(0.2rem); }
+  18% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-1.9rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metric-score-change { display: none; }
+}
 .score-high { color: var(--success); }
 .score-mid { color: var(--accent-ink); }
 .score-low { color: var(--danger); }
