@@ -3,6 +3,7 @@ function mountSimulator({ variables, indicators, rules }) {
   const grid = document.getElementById('decisionGrid');
   let chart;
   let meterObserver;
+  let previousResults;
 
   for (const [id, variable] of variables) {
     const card = element('article', null, 'decision-card');
@@ -77,12 +78,14 @@ function mountSimulator({ variables, indicators, rules }) {
       cards.push(card);
     }
     document.getElementById('metricCards').replaceChildren(...cards);
+    renderComparison(results, previousResults);
+    previousResults = results;
     document.getElementById('ruleCount').textContent = activeRules.length;
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
       const card = element('article', null, 'rule-card');
       const header = element('div', null, 'rule-card-header');
       const title = element('div');
-      title.append(element('p', describeRuleConditions(rule, variables), 'rule-option'),
+      title.append(element('p', describeRuleConditions(rule, variables, true), 'rule-option'),
         element('h3', indicators.get(rule.indicator).name));
       const sign = rule.delta > 0 ? '+' : '';
       const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
@@ -121,6 +124,35 @@ function mountSimulator({ variables, indicators, rules }) {
       updateChartTheme();
       window.addEventListener('site-theme-change', updateChartTheme);
     }
+  }
+
+  function renderComparison(results, previous) {
+    const comparison = document.getElementById('scoreComparison');
+    const higher = element('ul');
+    const lower = element('ul');
+    for (const [id, { baseline, score }] of results) {
+      const before = previous?.get(id).score ?? baseline;
+      if (score === before) continue;
+      const delta = score - before;
+      const list = delta > 0 ? higher : lower;
+      list.append(element('li', `${indicators.get(id).name}: ${before} → ${score} (${delta > 0 ? '+' : ''}${delta})`));
+    }
+
+    const context = previous ? 'Compared with your previous policy choices.' : 'Compared with the indicator baselines.';
+    const note = element('p', context, 'tradeoff-context');
+    if (!higher.children.length && !lower.children.length) {
+      comparison.replaceChildren(note, element('p', 'No indicator scores changed.'));
+      return;
+    }
+
+    const grid = element('div', null, 'tradeoff-grid');
+    for (const [title, list] of [['Higher scores', higher], ['Lower scores', lower]]) {
+      const group = element('section', null, 'tradeoff-group');
+      group.append(element('h3', title), list.children.length ? list : element('p', 'None'));
+      grid.append(group);
+    }
+    comparison.replaceChildren(note, grid,
+      element('p', 'See Active Rules below for the rationale behind the current scores.', 'tradeoff-context'));
   }
 
   function updateChartTheme() {

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=a1a58be8" />
+  <link rel="stylesheet" href="styles.css?v=cbf6a8d7" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
@@ -64,6 +64,11 @@
         <div class="grid-3" id="decisionGrid"></div>
       </section>
 
+      <section class="active-rules card" aria-labelledby="tradeoffHeading">
+        <h2 id="tradeoffHeading">What Changes</h2>
+        <div id="scoreComparison" aria-live="polite"></div>
+      </section>
+
       <section class="active-rules card" aria-labelledby="ruleHeading">
         <h2 id="ruleHeading">Active Rules <span class="rule-count" id="ruleCount"></span></h2>
         <div class="rule-grid" id="ruleList"></div>
@@ -79,6 +84,6 @@
 
   <script src="records-cache.js"></script>
   <script src="model-data.js?v=de43f504"></script>
-  <script src="simulator.js?v=8059c7dd"></script>
+  <script src="simulator.js?v=d0c52204"></script>
 </body>
 </html>

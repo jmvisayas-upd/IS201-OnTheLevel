@@ -523,6 +523,21 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   box-shadow: inset 3px 0 0 var(--primary);
 }
 
+/* Score comparison */
+.tradeoff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 0.7rem;
+}
+.tradeoff-group {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+.tradeoff-group ul { padding-inline-start: 1.2rem; }
+.tradeoff-context { color: var(--muted); font-size: 0.88rem; }
+
 /* Active rules */
 .active-rules { margin-top: 2rem; }
 .active-rules h2 { display: flex; align-items: center; gap: 0.55rem; }
