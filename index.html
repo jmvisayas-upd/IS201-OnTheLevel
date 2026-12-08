@@ -83,16 +83,18 @@
         <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">
           Our group's recorded walkthrough covering the Philippine social assistance context, model variables and interactions, live simulation demo, and ethical limitations.
         </p>
-        <iframe
-          class="video-frame"
-          width="560"
-          height="315"
-          src="https://www.youtube.com/embed/KtuA6Qylpyo?si=GQIXAi_f28V2iL8O"
-          title="Sample project walkthrough video"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
+        <template id="walkthroughPlayer">
+          <iframe
+            class="video-frame"
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/KtuA6Qylpyo?si=GQIXAi_f28V2iL8O"
+            title="Sample project walkthrough video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </template>
         <p><a href="https://www.youtube.com/watch?v=KtuA6Qylpyo">Watch on YouTube</a></p>
       </div>
 
@@ -120,6 +122,12 @@
     IS 201 Final Group Project · AyudaSim PH · Built with vanilla HTML, CSS, JavaScript &amp; Chart.js for GitHub Pages.
   </footer>
   <script src="records-cache.js"></script>
-  <script>refreshRecords().catch(error => console.warn(error.message));</script>
+  <script>
+    refreshRecords().catch(error => console.warn(error.message));
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      const player = document.getElementById('walkthroughPlayer');
+      player.replaceWith(player.content.cloneNode(true));
+    }
+  </script>
 </body>
 </html>
