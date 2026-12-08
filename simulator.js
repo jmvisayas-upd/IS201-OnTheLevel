@@ -67,7 +67,7 @@ function mountSimulator({ variables, indicators, rules }) {
       const meter = element('div', null, 'meter-track');
       const fill = element('div', null, 'meter-fill');
       fill.style.width = `${score}%`;
-      fill.style.backgroundColor = score >= 65 ? '#15803D' : score >= 40 ? 'var(--accent)' : '#B91C1C';
+      fill.style.backgroundColor = score >= 65 ? 'var(--success)' : score >= 40 ? 'var(--accent)' : 'var(--danger)';
       if (meterObserver) {
         meter.classList.add('meter-pending');
         meterObserver.observe(meter);
@@ -110,10 +110,7 @@ function mountSimulator({ variables, indicators, rules }) {
           labels: [...indicators.values()].map(indicator => indicator.name),
           datasets: [{
             label: 'Policy Outcome Score (0–100)',
-            data: values,
-            backgroundColor: 'rgba(19, 78, 74, 0.18)',
-            borderColor: '#134E4A',
-            pointBackgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+            data: values
           }]
         },
         options: {
@@ -123,7 +120,25 @@ function mountSimulator({ variables, indicators, rules }) {
           plugins: { legend: { display: false } }
         }
       });
+      updateChartTheme();
+      window.addEventListener('site-theme-change', updateChartTheme);
     }
+  }
+
+  function updateChartTheme() {
+    const styles = getComputedStyle(document.documentElement);
+    const color = property => styles.getPropertyValue(property).trim();
+    const dataset = chart.data.datasets[0];
+    dataset.backgroundColor = color('--chart-fill');
+    dataset.borderColor = color('--primary');
+    dataset.pointBackgroundColor = color('--accent');
+    Object.assign(chart.options.scales.r, {
+      grid: { color: color('--border') },
+      angleLines: { color: color('--border') },
+      pointLabels: { color: color('--text') },
+      ticks: { color: color('--muted'), backdropColor: color('--surface') }
+    });
+    chart.update('none');
   }
 
   document.getElementById('simulatorModel').hidden = false;
