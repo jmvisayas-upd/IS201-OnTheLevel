@@ -6,9 +6,6 @@ if (!RECORDS_USERNAME || !RECORDS_PASSWORD) {
 }
 
 const upstream = 'https://snazzy-chocolate-starling-53.hostingersite.com/';
-const cacheDurationMs = 60_000;
-let cachedRecords;
-let refresh;
 
 async function fetchRecords() {
   const cookies = new Map();
@@ -56,19 +53,6 @@ async function fetchRecords() {
   return JSON.stringify(await records.json());
 }
 
-async function getRecords() {
-  if (cachedRecords && cachedRecords.expiresAt > Date.now()) return cachedRecords.body;
-
-  refresh ??= fetchRecords()
-    .then(body => {
-      cachedRecords = { body, expiresAt: Date.now() + cacheDurationMs };
-      return body;
-    })
-    .finally(() => { refresh = undefined; });
-
-  return refresh;
-}
-
 createServer(async (request, response) => {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -91,7 +75,7 @@ createServer(async (request, response) => {
   }
 
   try {
-    send(200, await getRecords());
+    send(200, await fetchRecords());
   } catch (error) {
     console.error('Records request failed:', error.message);
     send(502, '{"error":"Upstream records unavailable"}');
