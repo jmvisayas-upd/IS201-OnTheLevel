@@ -556,7 +556,8 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.decision-description { padding: 0.25rem 0.45rem; color: var(--muted); font-size: 0.8rem; }
+.decision-copy { min-inline-size: 0; overflow-wrap: anywhere; }
+.decision-description { margin-top: 0.2rem; color: var(--muted); font-size: 0.8rem; }
 .option-btn {
   min-block-size: 2.5rem;
   padding: 0.45rem 0.65rem;

@@ -22,7 +22,6 @@ function mountSimulator({ variables, indicators, rules }) {
     selections.set(id, first.id);
 
     const group = element('div', null, 'option-group');
-    if (variable.description) group.append(element('p', variable.description, 'decision-description'));
     for (const option of variable.options) {
       const button = element('button', option.label, 'option-btn');
       button.type = 'button';
@@ -52,7 +51,10 @@ function mountSimulator({ variables, indicators, rules }) {
       }
     });
     picker.append(trigger, group);
-    card.append(element('h3', variable.name), picker);
+    const copy = element('div', null, 'decision-copy');
+    copy.append(element('h3', variable.name));
+    if (variable.description) copy.append(element('p', variable.description, 'decision-description'));
+    card.append(copy, picker);
     grid.append(card);
   }
 
