@@ -153,18 +153,17 @@ header.topbar {
   place-items: center;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  border: 1px solid #ffffff50;
-  border-radius: 8px;
-  background: var(--primary-fill);
+  border: 0;
+  border-radius: 50%;
   color: var(--accent);
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   line-height: 1;
   list-style: none;
   cursor: pointer;
 }
 .theme-picker summary::-webkit-details-marker { display: none; }
 .theme-picker[open] summary,
-.theme-picker summary:hover { background: var(--primary-fill-hover); }
+.theme-picker summary:hover { color: #FFDC93; }
 .theme-picker summary:focus-visible,
 .theme-option:focus-visible {
   outline: 2px solid var(--accent);
@@ -185,6 +184,9 @@ header.topbar {
   box-shadow: var(--shadow);
 }
 .theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   border: 0;
   border-radius: 6px;
   padding: 0.4rem 0.65rem;
@@ -195,6 +197,11 @@ header.topbar {
   font-weight: 600;
   text-align: start;
   cursor: pointer;
+}
+.theme-option-icon {
+  flex: 0 0 1.1rem;
+  text-align: center;
+  line-height: 1;
 }
 .theme-option:hover { background: var(--surface-alt); }
 .theme-option[aria-pressed="true"] {
