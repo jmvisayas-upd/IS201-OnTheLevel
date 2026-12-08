@@ -54,14 +54,12 @@ header.topbar {
   text-decoration: none;
   color: #fff;
 }
-.brand-badge {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.8rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  letter-spacing: 0.04em;
+.brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
 }
 .brand-title { font-weight: 700; font-size: 1.1rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
