@@ -1,6 +1,9 @@
 function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
+  const metrics = document.getElementById('metricCards');
+  const meterFills = new Map();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let chart;
   let meterObserver;
   let previousScoring;
@@ -70,9 +73,17 @@ function mountSimulator({ variables, indicators, rules }) {
   });
 
   function renderResults(animateMeters = false) {
+    const previousWidths = new Map();
+    if (!animateMeters && !reducedMotion.matches) {
+      for (const [id, fill] of meterFills) {
+        const trackWidth = fill.parentElement.getBoundingClientRect().width;
+        if (trackWidth > 0) {
+          previousWidths.set(id, (fill.getBoundingClientRect().width / trackWidth) * 100);
+        }
+      }
+    }
     meterObserver?.disconnect();
-    if (animateMeters && typeof IntersectionObserver === 'function' &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (animateMeters && typeof IntersectionObserver === 'function' && !reducedMotion.matches) {
       meterObserver = new IntersectionObserver((entries, observer) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
@@ -97,6 +108,7 @@ function mountSimulator({ variables, indicators, rules }) {
       top.append(element('strong', indicator.name), element('span', formatScore(score), `metric-score mono ${scoreClass}`));
       const meter = element('div', null, 'meter-track');
       const fill = element('div', null, 'meter-fill');
+      meterFills.set(id, fill);
       fill.style.width = `${score}%`;
       fill.style.backgroundColor = score >= 65 ? 'var(--success)' : score >= 40 ? 'var(--accent)' : 'var(--danger)';
       if (meterObserver) {
@@ -115,7 +127,14 @@ function mountSimulator({ variables, indicators, rules }) {
       card.append(trace);
       cards.push(card);
     }
-    document.getElementById('metricCards').replaceChildren(...cards);
+    metrics.replaceChildren(...cards);
+    for (const [id, start] of previousWidths) {
+      const fill = meterFills.get(id);
+      const { score } = results.get(id);
+      if (Math.abs(start - score) < 0.05 || typeof fill.animate !== 'function') continue;
+      fill.animate([{ width: `${start}%` }, { width: `${score}%` }],
+        { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
     renderComparison(scoring, previousScoring);
     previousScoring = scoring;
     document.getElementById('ruleCount').textContent = activeRules.length;
