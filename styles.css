@@ -517,12 +517,13 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 }
 .decision-card h3 { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
 .decision-card:has(.decision-picker[open]) { z-index: 2; }
-.decision-picker { min-inline-size: 0; max-inline-size: 55%; }
+.decision-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.decision-picker { flex: 0 0 auto; }
 .decision-trigger {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.4rem;
+  justify-content: center;
+  min-inline-size: 2.5rem;
   min-block-size: 2.5rem;
   color: var(--primary);
   list-style: none;
@@ -532,6 +533,8 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 .decision-trigger:focus-visible,
 .option-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .decision-badge {
+  max-inline-size: 100%;
+  color: var(--primary);
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   background: var(--primary-tint);

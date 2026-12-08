@@ -18,7 +18,7 @@ function mountSimulator({ variables, indicators, rules }) {
     const icon = element('span', '⚙︎', 'decision-icon');
     icon.setAttribute('aria-hidden', 'true');
     trigger.setAttribute('aria-label', `${variable.name}: ${first.label}. Change option`);
-    trigger.append(badge, icon);
+    trigger.append(icon);
     selections.set(id, first.id);
 
     const group = element('div', null, 'option-group');
@@ -52,7 +52,9 @@ function mountSimulator({ variables, indicators, rules }) {
     });
     picker.append(trigger, group);
     const copy = element('div', null, 'decision-copy');
-    copy.append(element('h3', variable.name));
+    const heading = element('div', null, 'decision-heading');
+    heading.append(element('h3', variable.name), badge);
+    copy.append(heading);
     if (variable.description) copy.append(element('p', variable.description, 'decision-description'));
     card.append(copy, picker);
     grid.append(card);
