@@ -81,12 +81,18 @@ function mountSimulator({ variables, indicators, rules }) {
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
       const variable = variables.get(rule.variable);
       const choice = variable.options.find(option => option.id === rule.option);
+      const card = element('article', null, 'rule-card');
+      const header = element('div', null, 'rule-card-header');
+      const title = element('div');
+      title.append(element('p', choice.label, 'rule-option'),
+        element('h3', indicators.get(rule.indicator).name));
       const sign = rule.delta > 0 ? '+' : '';
-      const badge = element('div', null, 'interaction-badge');
-      badge.append(element('h4', `${choice.label} → ${indicators.get(rule.indicator).name} (${sign}${rule.delta})`));
-      if (rule.reason) badge.append(element('p', rule.reason));
-      return badge;
-    }) : [element('p', 'No rules apply to the selected options.')]));
+      const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
+      header.append(title, element('span', `${sign}${rule.delta}`, `rule-delta${tone}`));
+      card.append(header);
+      if (rule.reason) card.append(element('p', rule.reason, 'rule-reason'));
+      return card;
+    }) : [element('p', 'No rules apply to the selected options.', 'rule-empty')]));
 
     if (typeof Chart === 'undefined') {
       document.getElementById('chartBox').hidden = true;
