@@ -282,8 +282,6 @@ function mountSimulator({ variables, indicators, rules }) {
     add('Limitations', rule.limitations);
     if (rule.weightJustification) add('Weight justification', rule.weightJustification);
     if (rule.courseConcepts) add('Course concepts', rule.courseConcepts);
-    if (rule.contributors?.length) add('Contributors', rule.contributors);
-    if (rule.updatedBy) add('Updated by', rule.updatedBy);
     return detail;
   }
 
