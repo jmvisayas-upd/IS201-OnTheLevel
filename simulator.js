@@ -2,6 +2,8 @@ function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
   const metrics = document.getElementById('metricCards');
+  const ruleModal = document.getElementById('ruleModal');
+  const ruleModalBody = document.getElementById('ruleModalBody');
   const meterFills = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let chart;
@@ -153,20 +155,27 @@ function mountSimulator({ variables, indicators, rules }) {
     previousScoring = scoring;
     document.getElementById('ruleCount').textContent = activeRules.length;
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
-      const card = element('details', null, 'rule-card');
-      const header = element('summary', null, 'rule-card-header');
+      const card = element('article', null, 'rule-card');
+      const header = element('div', null, 'rule-card-header');
       const title = element('div');
       title.append(element('p', describeRuleConditions(rule, variables, true), 'rule-option'),
-        element('strong', indicators.get(rule.indicator).name, 'rule-indicator'));
+        element('h3', indicators.get(rule.indicator).name));
       const sign = rule.delta > 0 ? '+' : rule.delta < 0 ? '−' : '';
       const adjustment = `${sign}${Math.abs(rule.delta)}`;
       const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
-      const markers = element('span', null, 'rule-card-markers');
-      const chevron = element('span', '⌄', 'rule-card-chevron');
-      chevron.setAttribute('aria-hidden', 'true');
-      markers.append(element('span', adjustment, `rule-delta${tone}`), chevron);
-      header.append(title, markers);
-      card.append(header, renderRuleDetails(rule, adjustment));
+      header.append(title, element('span', adjustment, `rule-delta${tone}`));
+      card.append(header);
+      if (rule.reason) card.append(element('p', rule.reason, 'rule-reason'));
+
+      const open = element('button', null, 'rule-card-trigger');
+      open.type = 'button';
+      open.setAttribute('aria-label', `Show rule details: ${describeRuleConditions(rule, variables, true)} → ${indicators.get(rule.indicator).name} (${adjustment})`);
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.addEventListener('click', () => {
+        ruleModalBody.replaceChildren(renderRuleDetails(rule, adjustment));
+        ruleModal.showModal();
+      });
+      card.append(open);
       return card;
     }) : [element('p', 'No rules apply to the selected options.', 'rule-empty')]));
 

@@ -645,27 +645,54 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   gap: 0.8rem;
 }
 .rule-card {
-  align-self: start;
+  position: relative;
+  padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
 }
 .rule-card-header {
   display: flex;
-  padding: 1rem;
-  cursor: pointer;
-  list-style: none;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
 }
-.rule-card-header::-webkit-details-marker { display: none; }
-.rule-card-header:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.rule-card-markers { display: flex; align-items: center; gap: 0.4rem; flex: 0 0 auto; }
-.rule-card-chevron { color: var(--primary); line-height: 1; }
-.rule-card[open] .rule-card-chevron { transform: rotate(180deg); }
-.rule-indicator { font-size: 0.96rem; }
+.rule-card h3 { margin: 0; font-size: 0.96rem; }
 .rule-option { color: var(--primary-light); font-size: 0.8rem; font-weight: 700; }
+.rule-reason { margin-top: 0.45rem; color: var(--muted); font-size: 0.88rem; }
+.rule-card-trigger {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.rule-card-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rule-modal {
+  margin: auto;
+  inline-size: min(42rem, calc(100% - 2rem));
+  max-block-size: 85vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.rule-modal::backdrop { background: rgb(0 0 0 / 52%); }
+.rule-modal-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+}
+.rule-modal-header h2 { margin: 0; }
+.rule-details a { color: var(--primary); }
 .rule-details {
   padding: 0.85rem 1rem 1rem;
   border-top: 1px solid var(--border);
