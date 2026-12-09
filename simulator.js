@@ -2,6 +2,7 @@ function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
   const metrics = document.getElementById('metricCards');
+  const topbar = document.querySelector('.topbar');
   const rulePopover = document.getElementById('rulePopover');
   const rulePopoverBody = document.getElementById('rulePopoverBody');
   let ruleAnchor;
@@ -175,11 +176,13 @@ function mountSimulator({ variables, indicators, rules }) {
       open.addEventListener('click', () => {
         ruleAnchor = open;
         rulePopoverBody.replaceChildren(renderRuleDetails(rule, adjustment));
-        positionRulePopover();
+        positionRulePopover(open.getBoundingClientRect());
       });
       card.append(open);
       return card;
     }) : [element('p', 'No rules apply to the selected options.', 'rule-empty')]));
+
+    repositionOpenRulePopover();
 
     if (typeof Chart === 'undefined') {
       document.getElementById('chartBox').hidden = true;
@@ -212,9 +215,7 @@ function mountSimulator({ variables, indicators, rules }) {
     }
   }
 
-  function positionRulePopover() {
-    if (!ruleAnchor?.isConnected) return;
-    const anchor = ruleAnchor.getBoundingClientRect();
+  function positionRulePopover(anchor) {
     const gap = 10;
     const edge = 12;
     const viewportWidth = document.documentElement.clientWidth;
@@ -235,7 +236,17 @@ function mountSimulator({ variables, indicators, rules }) {
   }
 
   function repositionOpenRulePopover() {
-    if (rulePopover.matches(':popover-open')) positionRulePopover();
+    if (!rulePopover.matches(':popover-open')) return;
+
+    const anchor = ruleAnchor?.isConnected ? ruleAnchor.getBoundingClientRect() : null;
+    const { clientHeight, clientWidth } = document.documentElement;
+    const visibleTop = Math.max(0, topbar?.getBoundingClientRect().bottom ?? 0);
+    if (!anchor || anchor.bottom <= visibleTop || anchor.top >= clientHeight ||
+        anchor.right <= 0 || anchor.left >= clientWidth) {
+      rulePopover.hidePopover();
+      return;
+    }
+    positionRulePopover(anchor);
   }
 
   window.addEventListener('resize', repositionOpenRulePopover);
