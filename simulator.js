@@ -153,16 +153,20 @@ function mountSimulator({ variables, indicators, rules }) {
     previousScoring = scoring;
     document.getElementById('ruleCount').textContent = activeRules.length;
     document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
-      const card = element('article', null, 'rule-card');
-      const header = element('div', null, 'rule-card-header');
+      const card = element('details', null, 'rule-card');
+      const header = element('summary', null, 'rule-card-header');
       const title = element('div');
       title.append(element('p', describeRuleConditions(rule, variables, true), 'rule-option'),
-        element('h3', indicators.get(rule.indicator).name));
-      const sign = rule.delta > 0 ? '+' : '';
+        element('strong', indicators.get(rule.indicator).name, 'rule-indicator'));
+      const sign = rule.delta > 0 ? '+' : rule.delta < 0 ? '−' : '';
+      const adjustment = `${sign}${Math.abs(rule.delta)}`;
       const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
-      header.append(title, element('span', `${sign}${rule.delta}`, `rule-delta${tone}`));
-      card.append(header);
-      if (rule.reason) card.append(element('p', rule.reason, 'rule-reason'));
+      const markers = element('span', null, 'rule-card-markers');
+      const chevron = element('span', '⌄', 'rule-card-chevron');
+      chevron.setAttribute('aria-hidden', 'true');
+      markers.append(element('span', adjustment, `rule-delta${tone}`), chevron);
+      header.append(title, markers);
+      card.append(header, renderRuleDetails(rule, adjustment));
       return card;
     }) : [element('p', 'No rules apply to the selected options.', 'rule-empty')]));
 
@@ -195,6 +199,42 @@ function mountSimulator({ variables, indicators, rules }) {
       updateChartTheme();
       window.addEventListener('site-theme-change', updateChartTheme);
     }
+  }
+
+  function renderRuleDetails(rule, adjustment) {
+    const detail = element('dl', null, 'rule-details');
+    const conditions = rule.conditions.map(({ variable, option }) => {
+      const decision = variables.get(variable);
+      return [decision.name, decision.options.find(choice => choice.id === option).label];
+    });
+
+    function add(label, value, linkify = false) {
+      const term = element('dt', label);
+      const definition = element('dd');
+      if (linkify) {
+        appendRuleEvidence(definition, String(value || 'Not provided.'));
+      } else {
+        definition.textContent = Array.isArray(value) ? value.join(', ') : value || 'Not provided.';
+      }
+      detail.append(term, definition);
+    }
+
+    for (const [variable, option] of conditions) {
+      add('Decision Variable', variable);
+      add('Option', option);
+    }
+    add('Indicator', indicators.get(rule.indicator).name);
+    add('Score adjustment', adjustment);
+    add('Because / reasoning', rule.reason);
+    add('Evidence / source', rule.evidence, true);
+    add('Assumptions', rule.assumptions);
+    add('Limitations', rule.limitations);
+    if (rule.weightJustification) add('Weight justification', rule.weightJustification);
+    if (rule.courseConcepts) add('Course concepts', rule.courseConcepts);
+    if (rule.author) add('Author', rule.author);
+    if (rule.contributors?.length) add('Contributors', rule.contributors);
+    if (rule.updatedBy) add('Updated by', rule.updatedBy);
+    return detail;
   }
 
   function renderComparison({ results, scale }, previous) {
@@ -247,6 +287,28 @@ function mountSimulator({ variables, indicators, rules }) {
 
   document.getElementById('simulatorModel').hidden = false;
   renderResults(true);
+}
+
+function appendRuleEvidence(container, evidence) {
+  const urls = /\[([^\]\n]+)\]\((https?:\/\/[^\s<>()[\]]+)\)|(https?:\/\/[^\s<>()[\]]+)/gi;
+  let end = 0;
+  for (const match of evidence.matchAll(urls)) {
+    container.append(evidence.slice(end, match.index));
+    const [, label, markdownUrl, plainUrl] = match;
+    const url = markdownUrl ?? plainUrl.replace(/[.,;!?]+$/, '');
+    const link = element('a', label ?? url);
+    link.href = url;
+    container.append(link);
+    if (plainUrl) container.append(plainUrl.slice(url.length));
+    end = match.index + match[0].length;
+  }
+  container.append(evidence.slice(end));
+
+  if (!end && /sourcebook on the foundations of social protection delivery systems/i.test(evidence)) {
+    const source = element('a', 'World Bank Sourcebook');
+    source.href = 'https://www.worldbank.org/en/topic/socialprotectionandjobs/publication/sourcebook-on-the-foundations-of-social-protection-delivery-systems';
+    container.append('\n', source);
+  }
 }
 
 async function initializeSimulator() {
