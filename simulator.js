@@ -2,8 +2,9 @@ function mountSimulator({ variables, indicators, rules }) {
   const selections = new Map();
   const grid = document.getElementById('decisionGrid');
   const metrics = document.getElementById('metricCards');
-  const ruleModal = document.getElementById('ruleModal');
-  const ruleModalBody = document.getElementById('ruleModalBody');
+  const rulePopover = document.getElementById('rulePopover');
+  const rulePopoverBody = document.getElementById('rulePopoverBody');
+  let ruleAnchor;
   const meterFills = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let chart;
@@ -170,10 +171,11 @@ function mountSimulator({ variables, indicators, rules }) {
       const open = element('button', null, 'rule-card-trigger');
       open.type = 'button';
       open.setAttribute('aria-label', `Show rule details: ${describeRuleConditions(rule, variables, true)} → ${indicators.get(rule.indicator).name} (${adjustment})`);
-      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('popovertarget', 'rulePopover');
       open.addEventListener('click', () => {
-        ruleModalBody.replaceChildren(renderRuleDetails(rule, adjustment));
-        ruleModal.showModal();
+        ruleAnchor = open;
+        rulePopoverBody.replaceChildren(renderRuleDetails(rule, adjustment));
+        positionRulePopover();
       });
       card.append(open);
       return card;
@@ -209,6 +211,31 @@ function mountSimulator({ variables, indicators, rules }) {
       window.addEventListener('site-theme-change', updateChartTheme);
     }
   }
+
+  function positionRulePopover() {
+    if (!ruleAnchor?.isConnected) return;
+    const anchor = ruleAnchor.getBoundingClientRect();
+    const gap = 8;
+    const edge = 12;
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
+    const width = Math.min(560, viewportWidth - 2 * edge);
+    const below = viewportHeight - anchor.bottom - gap - edge;
+    const above = anchor.top - gap - edge;
+    const openAbove = below < 280 && above > below;
+    rulePopover.style.inlineSize = `${width}px`;
+    rulePopover.style.left = `${Math.max(edge, Math.min(anchor.left, viewportWidth - width - edge))}px`;
+    rulePopover.style.maxBlockSize = `${Math.max(96, openAbove ? above : below)}px`;
+    rulePopover.style.top = openAbove ? 'auto' : `${Math.max(edge, Math.min(anchor.bottom + gap, viewportHeight - edge - 96))}px`;
+    rulePopover.style.bottom = openAbove ? `${Math.max(edge, Math.min(viewportHeight - anchor.top + gap, viewportHeight - edge - 96))}px` : 'auto';
+  }
+
+  function repositionOpenRulePopover() {
+    if (rulePopover.matches(':popover-open')) positionRulePopover();
+  }
+
+  window.addEventListener('resize', repositionOpenRulePopover);
+  window.addEventListener('scroll', repositionOpenRulePopover, { passive: true });
 
   function renderRuleDetails(rule, adjustment) {
     const detail = element('dl', null, 'rule-details');

@@ -669,10 +669,10 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   cursor: pointer;
 }
 .rule-card-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.rule-modal {
-  margin: auto;
-  inline-size: min(42rem, calc(100% - 2rem));
-  max-block-size: 85vh;
+.rule-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -680,8 +680,7 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   color: var(--text);
   box-shadow: var(--shadow);
 }
-.rule-modal::backdrop { background: rgb(0 0 0 / 52%); }
-.rule-modal-header {
+.rule-popover-header {
   position: sticky;
   top: 0;
   display: flex;
@@ -691,7 +690,7 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   padding: 0.85rem 1rem;
   background: var(--surface);
 }
-.rule-modal-header h2 { margin: 0; }
+.rule-popover-header h2 { margin: 0; }
 .rule-details a { color: var(--primary); }
 .rule-details {
   padding: 0.85rem 1rem 1rem;

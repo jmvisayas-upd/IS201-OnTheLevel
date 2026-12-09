@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="theme.js?v=dbf92675"></script>
-  <link rel="stylesheet" href="styles.css?v=6e44c5ca" />
+  <link rel="stylesheet" href="styles.css?v=44090e98" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="navigation.js?v=7ccc3d91" defer></script>
 </head>
@@ -81,15 +81,13 @@
     </div>
   </main>
 
-  <dialog class="rule-modal" id="ruleModal" aria-labelledby="ruleModalHeading">
-    <div class="rule-modal-header">
-      <h2 id="ruleModalHeading">Rule Details</h2>
-      <form method="dialog">
-        <button type="submit" class="btn btn-outline" autofocus>Close</button>
-      </form>
+  <aside class="rule-popover" id="rulePopover" popover aria-labelledby="rulePopoverHeading">
+    <div class="rule-popover-header">
+      <h2 id="rulePopoverHeading">Rule Details</h2>
+      <button type="button" class="btn btn-outline" popovertarget="rulePopover" popovertargetaction="hide">Close</button>
     </div>
-    <div id="ruleModalBody"></div>
-  </dialog>
+    <div id="rulePopoverBody"></div>
+  </aside>
 
   <footer>
     <p>&copy; 2026 On the Level · Ayuda PH</p>
@@ -98,6 +96,6 @@
 
   <script src="records-cache.js"></script>
   <script src="model-data.js?v=82e682dd"></script>
-  <script src="simulator.js?v=a57065f2"></script>
+  <script src="simulator.js?v=b341be62"></script>
 </body>
 </html>
