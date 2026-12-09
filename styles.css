@@ -670,15 +670,47 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
 }
 .rule-card-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rule-popover {
+  --rule-bubble-bg: #E3F4EF;
+  --rule-bubble-border: #86B5A7;
   position: fixed;
   inset: auto;
   margin: 0;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  overflow: visible;
+  border: 1px solid var(--rule-bubble-border);
+  border-radius: 16px;
+  background: var(--rule-bubble-bg);
   color: var(--text);
   box-shadow: var(--shadow);
+}
+:root[data-theme="night"] .rule-popover {
+  --rule-bubble-bg: #233D35;
+  --rule-bubble-border: #567D70;
+}
+.rule-popover::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--rule-arrow-offset, 50%);
+  width: 12px;
+  height: 12px;
+  background: var(--rule-bubble-bg);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.rule-popover[data-placement="below"]::before {
+  top: -7px;
+  border-top: 1px solid var(--rule-bubble-border);
+  border-left: 1px solid var(--rule-bubble-border);
+}
+.rule-popover[data-placement="above"]::before {
+  bottom: -7px;
+  border-right: 1px solid var(--rule-bubble-border);
+  border-bottom: 1px solid var(--rule-bubble-border);
+}
+.rule-popover-scroll {
+  max-block-size: inherit;
+  overflow: auto;
+  border-radius: inherit;
 }
 .rule-popover-header {
   position: sticky;
@@ -688,7 +720,7 @@ p.lead { font-size: 1.05rem; color: var(--muted); max-width: 82ch; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1rem;
-  background: var(--surface);
+  background: var(--rule-bubble-bg);
 }
 .rule-popover-header h2 { margin: 0; }
 .rule-details a { color: var(--primary); }

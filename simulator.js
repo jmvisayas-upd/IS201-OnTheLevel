@@ -215,7 +215,7 @@ function mountSimulator({ variables, indicators, rules }) {
   function positionRulePopover() {
     if (!ruleAnchor?.isConnected) return;
     const anchor = ruleAnchor.getBoundingClientRect();
-    const gap = 8;
+    const gap = 10;
     const edge = 12;
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
@@ -223,8 +223,12 @@ function mountSimulator({ variables, indicators, rules }) {
     const below = viewportHeight - anchor.bottom - gap - edge;
     const above = anchor.top - gap - edge;
     const openAbove = below < 280 && above > below;
+    const left = Math.max(edge, Math.min(anchor.left, viewportWidth - width - edge));
+    const arrowOffset = Math.max(20, Math.min(anchor.left + anchor.width / 2 - left, width - 20));
+    rulePopover.dataset.placement = openAbove ? 'above' : 'below';
+    rulePopover.style.setProperty('--rule-arrow-offset', `${arrowOffset}px`);
     rulePopover.style.inlineSize = `${width}px`;
-    rulePopover.style.left = `${Math.max(edge, Math.min(anchor.left, viewportWidth - width - edge))}px`;
+    rulePopover.style.left = `${left}px`;
     rulePopover.style.maxBlockSize = `${Math.max(96, openAbove ? above : below)}px`;
     rulePopover.style.top = openAbove ? 'auto' : `${Math.max(edge, Math.min(anchor.bottom + gap, viewportHeight - edge - 96))}px`;
     rulePopover.style.bottom = openAbove ? `${Math.max(edge, Math.min(viewportHeight - anchor.top + gap, viewportHeight - edge - 96))}px` : 'auto';
