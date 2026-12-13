@@ -58,8 +58,9 @@ createServer(async (request, response) => {
   response.setHeader('Content-Type', 'application/json; charset=utf-8');
   response.setHeader('Vary', 'Origin');
 
-  if (request.headers.origin === 'null') {
-    response.setHeader('Access-Control-Allow-Origin', 'null');
+  const origin = request.headers.origin;
+  if (origin === 'null' || origin === 'https://s4m0k.github.io') {
+    response.setHeader('Access-Control-Allow-Origin', origin);
     response.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   }
 
