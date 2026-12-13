@@ -82,9 +82,7 @@ function element(tag, text, className) {
 async function loadModel() {
   const cachedModel = modelFromRecords(readCachedRecords());
   try {
-    const model = modelFromRecords(await refreshRecords());
-    if (!model) throw new Error('The API did not return a usable model.');
-    return model;
+    return await refreshModel();
   } catch (error) {
     if (!cachedModel) throw error;
     console.warn('Showing the saved model because fresh records could not be loaded:', error.message);

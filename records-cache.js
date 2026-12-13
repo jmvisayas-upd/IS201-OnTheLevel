@@ -8,7 +8,7 @@ function readCachedRecords() {
   }
 }
 
-async function refreshRecords() {
+async function refreshModel() {
   const path = '/api/v1/is201/data';
   const apiUrl = location.origin === 'https://onthelevel.brtly.ph'
     ? path
@@ -19,11 +19,12 @@ async function refreshRecords() {
   if (!response.ok) throw new Error(`Could not load records: HTTP ${response.status}`);
 
   const records = await response.json();
-  if (!Array.isArray(records)) throw new Error('Expected a list of model records.');
+  const model = modelFromRecords(records);
+  if (!model) throw new Error('The API did not return a usable model.');
   try {
     localStorage.setItem(recordsCacheKey, JSON.stringify(records));
   } catch (error) {
     console.warn('Could not save records locally:', error.message);
   }
-  return records;
+  return model;
 }
