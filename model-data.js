@@ -20,10 +20,12 @@ function modelFromRecords(records) {
 
   const rules = [];
   for (const record of records) {
-    if (record?.kind !== 'rules' || !record.data) continue;
+    if (!record?.data || !['rules', 'interactions'].includes(record.kind)) continue;
     const data = record.data;
     const { variable, option, indicator, delta } = data;
-    const conditions = data.conditions ?? [{ variable, option }];
+    const conditions = record.kind === 'interactions'
+      ? [{ variable, option }, { variable: data.variable2, option: data.option2 }]
+      : data.conditions ?? [{ variable, option }];
     if (!indicators.has(indicator) || delta == null || delta === '' ||
         !Number.isFinite(Number(delta)) || !Array.isArray(conditions) || !conditions.length ||
         conditions.some(condition => !variables.get(condition?.variable)?.options.some(
