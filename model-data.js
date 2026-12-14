@@ -31,7 +31,7 @@ function modelFromRecords(records) {
         conditions.some(condition => !variables.get(condition?.variable)?.options.some(
           choice => choice.id === condition.option
         )) || new Set(conditions.map(condition => condition.variable)).size !== conditions.length) continue;
-    rules.push({ ...data, conditions, delta: Number(delta) });
+    rules.push({ ...data, kind: record.kind, conditions, delta: Number(delta) });
   }
 
   return { variables, indicators, rules };

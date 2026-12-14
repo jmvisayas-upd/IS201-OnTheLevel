@@ -22,7 +22,12 @@ function renderModelReference({ variables, indicators, rules }) {
     indicatorCards.append(card);
   }
 
-  const ruleRows = document.getElementById('modelRules');
+  renderModelAdjustments('modelRules', rules.filter(rule => rule.kind === 'rules'), variables, indicators, 'No rules are available.');
+  renderModelAdjustments('modelInteractions', rules.filter(rule => rule.kind === 'interactions'), variables, indicators, 'No interactions are available.');
+}
+
+function renderModelAdjustments(tableId, rules, variables, indicators, emptyMessage) {
+  const ruleRows = document.getElementById(tableId);
   for (const rule of rules) {
     const indicator = indicators.get(rule.indicator);
     const change = rule.delta > 0 ? `+${rule.delta}` : String(rule.delta);
@@ -41,7 +46,7 @@ function renderModelReference({ variables, indicators, rules }) {
 
   if (!rules.length) {
     const row = element('tr');
-    const cell = element('td', 'No rules are available.');
+    const cell = element('td', emptyMessage);
     cell.colSpan = 4;
     row.append(cell);
     ruleRows.append(row);
