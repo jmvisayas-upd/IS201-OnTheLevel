@@ -144,6 +144,7 @@
                   <li>Integrated the model API with the website.</li>
                   <li>Built and deployed a Node.js proxy that signs in to the source API and fetches fresh records on each request.</li>
                   <li>Connected the home page to the local data cache and used the API records to render the simulator controls, indicator scores, and model reference.</li>
+                  <li>Implemented the simulator’s proportional score scaling. When any raw score exceeds 100 or falls below 0, the simulator scales all changes from baseline by the same factor, bringing scores into range while preserving the relative size of gains and losses.</li>
                 </ul>
               </td>
               <td>
