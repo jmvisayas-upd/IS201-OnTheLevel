@@ -121,3 +121,26 @@ test('separate interaction records apply only when both choices match', () => {
   assert.equal(score('off', 'on'), 50);
   assert.equal(score('off', 'off'), 50);
 });
+
+test('interaction adjustments count toward upper and lower global scaling', () => {
+  const options = [{ id: 'on', label: 'On' }];
+  const records = [
+    { id: 'a', kind: 'variables', data: { options } },
+    { id: 'b', kind: 'variables', data: { options } },
+    { id: 'target', kind: 'indicators', data: { baseline: 50 } },
+    { id: 'other', kind: 'indicators', data: { baseline: 50 } },
+    { kind: 'rules', data: { variable: 'a', option: 'on', indicator: 'other', delta: 10 } }
+  ];
+  const selections = new Map([['a', 'on'], ['b', 'on']]);
+
+  for (const delta of [80, -80]) {
+    const { indicators, rules } = modelFromRecords([...records, {
+      kind: 'interactions',
+      data: { variable: 'a', option: 'on', variable2: 'b', option2: 'on', indicator: 'target', delta }
+    }]);
+    const { results, scale } = scoreModel(indicators, rules, selections);
+    assert.equal(scale, 0.625);
+    assert.equal(results.get('target').score, delta > 0 ? 100 : 0);
+    assert.equal(results.get('other').score, 56.25);
+  }
+});
