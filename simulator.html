@@ -77,7 +77,11 @@
         <h2 id="ruleHeading">Active Rules <span class="rule-count" id="ruleCount"></span></h2>
         <div class="rule-grid" id="ruleList"></div>
       </section>
-      <p class="simulator-note">Indicator scores use hypothetical weights to illustrate ethical trade-offs. Open a score calculation to see its baseline, the effect of each matching rule, and any shared scaling.</p>
+      <section class="active-rules card" aria-labelledby="interactionHeading">
+        <h2 id="interactionHeading">Active Interactions <span class="rule-count" id="interactionCount"></span></h2>
+        <div class="rule-grid" id="interactionList"></div>
+      </section>
+      <p class="simulator-note">Indicator scores use hypothetical weights to illustrate ethical trade-offs. Open a score calculation to see its baseline, the effects of matching rules and interactions, and any shared scaling.</p>
     </div>
   </main>
 
@@ -85,7 +89,7 @@
     <div class="rule-popover-scroll">
       <div class="rule-popover-header">
         <h2 id="rulePopoverHeading">Rule Details</h2>
-        <button type="button" class="rule-popover-close" popovertarget="rulePopover" popovertargetaction="hide" aria-label="Close rule details"><span aria-hidden="true">×</span></button>
+        <button type="button" class="rule-popover-close" popovertarget="rulePopover" popovertargetaction="hide" aria-label="Close details"><span aria-hidden="true">×</span></button>
       </div>
       <div id="rulePopoverBody"></div>
     </div>
@@ -98,6 +102,6 @@
 
   <script src="records-cache.js?v=91ba93d6"></script>
   <script src="model-data.js?v=07401563"></script>
-  <script src="simulator.js?v=8dcc411a"></script>
+  <script src="simulator.js?v=fe91a2e0"></script>
 </body>
 </html>

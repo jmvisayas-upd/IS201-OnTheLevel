@@ -43,7 +43,7 @@
   <main class="container">
     <section class="hero">
       <h1>How the Model Works</h1>
-      <p class="lead">Each indicator starts at its baseline, then adds the effects of all matching rules. If any raw total falls outside 0–100, the simulator reduces every change from baseline by the same factor until all scores fit. Baselines stay fixed, and the relative size of each gain or loss is preserved.</p>
+      <p class="lead">Each indicator starts at its baseline, then adds the effects of all matching rules and interactions. If any raw total falls outside 0–100, the simulator reduces every change from baseline by the same factor until all scores fit. Baselines stay fixed, and the relative size of each gain or loss is preserved.</p>
     </section>
 
     <p id="modelStatus" role="status">Loading model data…</p>
@@ -91,7 +91,7 @@
       </section>
       <section class="card active-rules" aria-labelledby="limitationsHeading">
         <h2 id="limitationsHeading">Assumptions and Limitations</h2>
-        <p>Baselines and rule weights are hypothetical points on a 0–100 scale. The total describes the direction of the modeled trade-offs. It cannot predict actual outcomes, costs, or who will receive assistance.</p>
+        <p>Baselines and score adjustments are hypothetical points on a 0–100 scale. The total describes the direction of the modeled trade-offs. It cannot predict actual outcomes, costs, or who will receive assistance.</p>
         <p>The same rules apply across the selected scenario. The model does not vary effects by household or locality, so the scores can hide differences in financial access, infrastructure, and administrative capacity.</p>
       </section>
     </div>

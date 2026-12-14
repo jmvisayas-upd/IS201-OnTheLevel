@@ -138,7 +138,7 @@ function mountSimulator({ variables, indicators, rules }) {
       const calculation = deltas.map(delta => ` ${delta < 0 ? '−' : '+'} ${formatScore(Math.abs(delta))}`).join('');
       const trace = element('details', null, 'score-trace');
       trace.append(element('summary', 'Score calculation'),
-        element('p', `Baseline ${formatScore(baseline)}${calculation} = ${formatScore(total)}${scaled ? ' raw points' : ''}${deltas.length ? '' : ' (no matching rules)'}`));
+        element('p', `Baseline ${formatScore(baseline)}${calculation} = ${formatScore(total)}${scaled ? ' raw points' : ''}${deltas.length ? '' : ' (no matching rules or interactions)'}`));
       if (scaled) {
         trace.append(element('p', `Adjusted score: ${formatScore(baseline)} + (${formatScore(total)} − ${formatScore(baseline)}) × ${formatScale(scale)} = ${formatScore(score)}`));
       }
@@ -155,32 +155,10 @@ function mountSimulator({ variables, indicators, rules }) {
     }
     renderComparison(scoring, previousScoring);
     previousScoring = scoring;
-    document.getElementById('ruleCount').textContent = activeRules.length;
-    document.getElementById('ruleList').replaceChildren(...(activeRules.length ? activeRules.map(rule => {
-      const card = element('article', null, 'rule-card');
-      const header = element('div', null, 'rule-card-header');
-      const title = element('div');
-      title.append(element('p', describeRuleConditions(rule, variables, true), 'rule-option'),
-        element('h3', indicators.get(rule.indicator).name));
-      const sign = rule.delta > 0 ? '+' : rule.delta < 0 ? '−' : '';
-      const adjustment = `${sign}${Math.abs(rule.delta)}`;
-      const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
-      header.append(title, element('span', adjustment, `rule-delta${tone}`));
-      card.append(header);
-      if (rule.reason) card.append(element('p', rule.reason, 'rule-reason'));
-
-      const open = element('button', null, 'rule-card-trigger');
-      open.type = 'button';
-      open.setAttribute('aria-label', `Show rule details: ${describeRuleConditions(rule, variables, true)} → ${indicators.get(rule.indicator).name} (${adjustment})`);
-      open.setAttribute('popovertarget', 'rulePopover');
-      open.addEventListener('click', () => {
-        ruleAnchor = open;
-        rulePopoverBody.replaceChildren(renderRuleDetails(rule, adjustment));
-        positionRulePopover(open.getBoundingClientRect());
-      });
-      card.append(open);
-      return card;
-    }) : [element('p', 'No rules apply to the selected options.', 'rule-empty')]));
+    renderActiveAdjustments('rule', activeRules.filter(rule => rule.kind === 'rules'),
+      'No rules apply to the selected options.');
+    renderActiveAdjustments('interaction', activeRules.filter(rule => rule.kind === 'interactions'),
+      'No interactions apply to the selected options.');
 
     repositionOpenRulePopover();
 
@@ -213,6 +191,41 @@ function mountSimulator({ variables, indicators, rules }) {
       updateChartTheme();
       window.addEventListener('site-theme-change', updateChartTheme);
     }
+  }
+
+  function renderActiveAdjustments(group, adjustments, emptyMessage) {
+    document.getElementById(`${group}Count`).textContent = adjustments.length;
+    document.getElementById(`${group}List`).replaceChildren(...(adjustments.length
+      ? adjustments.map(createAdjustmentCard)
+      : [element('p', emptyMessage, 'rule-empty')]));
+  }
+
+  function createAdjustmentCard(rule) {
+    const type = rule.kind === 'interactions' ? 'Interaction' : 'Rule';
+    const card = element('article', null, 'rule-card');
+    const header = element('div', null, 'rule-card-header');
+    const title = element('div');
+    title.append(element('p', describeRuleConditions(rule, variables, true), 'rule-option'),
+      element('h3', indicators.get(rule.indicator).name));
+    const sign = rule.delta > 0 ? '+' : rule.delta < 0 ? '−' : '';
+    const adjustment = `${sign}${Math.abs(rule.delta)}`;
+    const tone = rule.delta > 0 ? ' rule-delta-positive' : rule.delta < 0 ? ' rule-delta-negative' : '';
+    header.append(title, element('span', adjustment, `rule-delta${tone}`));
+    card.append(header);
+    if (rule.reason) card.append(element('p', rule.reason, 'rule-reason'));
+
+    const open = element('button', null, 'rule-card-trigger');
+    open.type = 'button';
+    open.setAttribute('aria-label', `Show ${type.toLowerCase()} details: ${describeRuleConditions(rule, variables, true)} → ${indicators.get(rule.indicator).name} (${adjustment})`);
+    open.setAttribute('popovertarget', 'rulePopover');
+    open.addEventListener('click', () => {
+      ruleAnchor = open;
+      document.getElementById('rulePopoverHeading').textContent = `${type} Details`;
+      rulePopoverBody.replaceChildren(renderRuleDetails(rule, adjustment));
+      positionRulePopover(open.getBoundingClientRect());
+    });
+    card.append(open);
+    return card;
   }
 
   function positionRulePopover(anchor) {
@@ -314,7 +327,7 @@ function mountSimulator({ variables, indicators, rules }) {
       grid.append(group);
     }
     comparison.replaceChildren(note, grid,
-      element('p', 'See Active Rules below for the rationale behind the current scores.', 'tradeoff-context'));
+      element('p', 'See Active Rules and Active Interactions below for the rationale behind the current scores.', 'tradeoff-context'));
   }
 
   function updateChartTheme() {
